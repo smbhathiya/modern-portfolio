@@ -23,7 +23,7 @@ function SkillChip({ s }: { s: Skill }) {
   return (
     <li className="flex items-center gap-2 border border-hud/20 bg-hud/5 px-3 py-2 font-mono text-xs text-foreground/80 transition-colors hover:border-hud/60 hover:text-hud">
       <span className="h-1 w-1 shrink-0 bg-hud shadow-[0_0_6px_#22d3ee]" />
-      <span className="truncate">{s.name}</span>
+      <span className="whitespace-nowrap">{s.name}</span>
     </li>
   );
 }
@@ -39,12 +39,12 @@ export default function Skills() {
         />
       </Reveal>
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((g, gi) => {
           // Show progress bars only when every skill in the group has a level.
           const leveled = g.skills.every((s) => typeof s.level === "number");
           return (
-            <Reveal key={g.title} className="hud-panel p-6" delay={gi * 120}>
+            <Reveal key={g.title} className="hud-panel p-6 md:last:col-span-2 lg:last:col-span-1" delay={gi * 120}>
               <div className="mb-6 flex items-center justify-between gap-3">
                 <h3 className="font-heading text-lg font-bold uppercase tracking-wider text-white">
                   {g.title}
@@ -60,7 +60,7 @@ export default function Skills() {
                   ))}
                 </ul>
               ) : (
-                <ul className="grid grid-cols-2 gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {g.skills.map((s) => (
                     <SkillChip key={s.name} s={s} />
                   ))}

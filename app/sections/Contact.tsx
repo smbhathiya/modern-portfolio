@@ -44,7 +44,7 @@ export default function Contact() {
             <p className="font-mono text-xs uppercase tracking-widest text-foreground/50">Direct line</p>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-2 block break-all font-heading text-xl font-bold text-hud glow-text"
+              className="mt-1 block break-all py-2 font-heading text-xl font-bold text-hud glow-text"
             >
               {profile.email}
             </a>

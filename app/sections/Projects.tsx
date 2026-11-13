@@ -94,9 +94,10 @@ export default function Projects() {
                       href={p.live}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${p.liveLabel ?? "Live demo"}: ${p.title}`}
                       className="inline-block py-3 text-hud transition-colors hover:text-white"
                     >
-                      ▸ {p.liveLabel ?? "Live demo"}
+                      <span aria-hidden="true">▸</span> {p.liveLabel ?? "Live demo"}
                     </a>
                   )}
                   {p.repo && (
@@ -104,9 +105,10 @@ export default function Projects() {
                       href={p.repo}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Source code: ${p.title}`}
                       className="inline-block py-3 text-foreground/55 transition-colors hover:text-hud"
                     >
-                      ‹/› Source
+                      <span aria-hidden="true">‹/›</span> Source
                     </a>
                   )}
                   {!hasLinks && (

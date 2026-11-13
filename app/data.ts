@@ -124,7 +124,7 @@ export const projects: Project[] = [
     tags: ["Web", "Health", "Dashboard"],
     image: "/projects/lifeplus.jpg",
     live: "https://lifeplus.bhathiya.dev",
-    repo: "https://github.com/smbhathiya/life-plus-web",
+    repo: "https://github.com/smbhathiya/life-plus",
   },
   {
     code: "PRJ-04",
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "Tailwind CSS", "Open source"],
     image: "/projects/landingpage.jpg",
     live: "https://landing.bhathiya.dev",
-    repo: "https://github.com/smbhathiya/landing-page-2025",
+    repo: "https://github.com/smbhathiya/business-landing-page",
   },
   {
     code: "PRJ-07",

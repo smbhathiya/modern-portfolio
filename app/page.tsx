@@ -29,6 +29,13 @@ const jsonLd = {
       jobTitle: profile.role,
       description: profile.tagline,
       url: profile.siteUrl,
+      image: `${profile.siteUrl}${profile.photo}`,
+      email: `mailto:${profile.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kadawatha",
+        addressCountry: "LK",
+      },
       sameAs: socials
         .filter((s) => !s.url.startsWith("mailto:"))
         .map((s) => s.url),
