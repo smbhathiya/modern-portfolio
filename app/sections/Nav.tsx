@@ -39,7 +39,13 @@ export default function Nav() {
       if (el) observer.observe(el);
     }
 
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+
     return () => {
+      window.removeEventListener("keydown", onKey);
       window.clearInterval(t);
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();

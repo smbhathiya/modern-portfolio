@@ -62,6 +62,7 @@ const CSS = `
 @keyframes hc-flicker{0%,100%{opacity:1}42%{opacity:.35}43%{opacity:1}71%{opacity:.6}72%{opacity:1}}
 @keyframes hc-blink{0%,100%{opacity:.25}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.hc-spin,.hc-pulse,.hc-flicker,.hc-blink{animation:none}}
+@container hud-core (max-width: 399px){.hc-readout{display:none}}
 `;
 
 const spin = (seconds: number, reverse = false): CSSProperties => ({
@@ -71,6 +72,9 @@ const spin = (seconds: number, reverse = false): CSSProperties => ({
 
 export default function HudCore({ size = 440 }: { size?: number }) {
   return (
+    // Size container: the small corner/degree readouts hide below 400px
+    // rendered width, where they would draw under 10px.
+    <div style={{ containerType: 'inline-size', containerName: 'hud-core', width: '100%', maxWidth: size }}>
     <svg
       viewBox="0 0 440 440"
       width={size}
@@ -259,31 +263,33 @@ export default function HudCore({ size = 440 }: { size?: number }) {
       <circle cx={C} cy={C} r={32} fill="none" stroke="#67e8f9" strokeOpacity="0.6" strokeWidth="0.8" className="hc-blink" />
 
       {/* cardinal readouts */}
-      <g className="hc-flicker" fontSize="8" fill="#67e8f9" fillOpacity="0.8" textAnchor="middle">
+      {/* fontSize 11 in a 440 viewBox ≥ 10px whenever shown (≥ 400px wide) */}
+      <g className="hc-readout hc-flicker" fontSize="11" fill="#67e8f9" fillOpacity="0.8" textAnchor="middle">
         {LABEL_DEGS.map((d) => {
-          const p = polar(226, d);
+          const p = polar(228, d);
           return (
-            <text key={d} x={p.x} y={p.y + 3}>
+            <text key={d} x={p.x} y={p.y + 4}>
               {String(d).padStart(3, '0')}
             </text>
           );
         })}
       </g>
-      <g fontSize="7.5" fill="#22d3ee" fillOpacity="0.75" letterSpacing="1.5">
-        <text x="8" y="16">SYS.CORE v2.6</text>
-        <text x="8" y="28" fill="#fbbf24" fillOpacity="0.85" className="hc-blink">
+      <g className="hc-readout" fontSize="11" fill="#22d3ee" fillOpacity="0.75" letterSpacing="1">
+        <text x="4" y="16">SYS.CORE v2.6</text>
+        <text x="4" y="32" fill="#fbbf24" fillOpacity="0.85" className="hc-blink">
           ● ACTIVE
         </text>
-        <text x="432" y="16" textAnchor="end">
+        <text x="436" y="16" textAnchor="end">
           PWR 100%
         </text>
-        <text x="432" y="430" textAnchor="end">
+        <text x="436" y="434" textAnchor="end">
           FREQ 4.20 THz
         </text>
-        <text x="8" y="430">
+        <text x="4" y="434">
           NODE 0x7F3A
         </text>
       </g>
     </svg>
+    </div>
   );
 }

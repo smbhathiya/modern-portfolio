@@ -37,17 +37,51 @@ export default function ParticleField() {
       }));
     };
 
+    // Reseed only when the width changes a lot (first run, orientation change,
+    // big window resize). Other resizes, such as the mobile URL bar collapsing
+    // while scrolling, keep the particles in place so they do not jump.
+    const RESEED_RATIO = 0.2;
+    let lastDpr = 0;
+
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const prevW = width;
+      const prevH = height;
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      if (nextW === prevW && nextH === prevH && dpr === lastDpr) return;
+
+      width = nextW;
+      height = nextH;
+      lastDpr = dpr;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seed();
-      if (reduced) draw();
+
+      const bigChange =
+        particles.length === 0 ||
+        prevW === 0 ||
+        prevH === 0 ||
+        // width only: height swings with the URL bar and on-screen keyboard
+        Math.abs(width - prevW) / prevW > RESEED_RATIO;
+
+      if (bigChange) {
+        seed();
+      } else if (width !== prevW) {
+        // small width change: rescale existing positions into the new viewport
+        const sx = width / prevW;
+        const sy = height / prevH;
+        for (const p of particles) {
+          p.x = Math.min(width, Math.max(0, p.x * sx));
+          p.y = Math.min(height, Math.max(0, p.y * sy));
+        }
+      }
+      // height-only change (mobile URL bar): leave particles where they are;
+      // the wrap-around in step() handles any that end up off-canvas.
+      // resizing the canvas clears it; redraw now when no animation loop runs
+      if (reduced || document.hidden) draw();
     };
 
     const draw = () => {

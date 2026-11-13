@@ -88,13 +88,13 @@ export default function Projects() {
                   ))}
                 </ul>
 
-                <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 border-t border-hud/15 pt-5 font-mono text-xs uppercase tracking-widest">
+                <div className="mt-7 flex flex-wrap gap-x-6 gap-y-0 border-t border-hud/15 pt-2 font-mono text-xs uppercase tracking-widest">
                   {p.live && (
                     <a
                       href={p.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-hud transition-colors hover:text-white"
+                      className="inline-block py-3 text-hud transition-colors hover:text-white"
                     >
                       ▸ {p.liveLabel ?? "Live demo"}
                     </a>
@@ -104,7 +104,7 @@ export default function Projects() {
                       href={p.repo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-foreground/55 transition-colors hover:text-hud"
+                      className="inline-block py-3 text-foreground/55 transition-colors hover:text-hud"
                     >
                       ‹/› Source
                     </a>

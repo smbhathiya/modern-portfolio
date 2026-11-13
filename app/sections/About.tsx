@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "../components/Reveal";
 import { profile } from "../data";
 import SectionHeading from "./SectionHeading";
@@ -18,11 +19,23 @@ export default function About() {
 
       <div className="grid gap-8 lg:grid-cols-[320px_1fr]">
         <Reveal className="hud-panel p-6">
-          <div className="relative mx-auto grid aspect-square w-full max-w-[260px] place-items-center overflow-hidden border border-hud/30 bg-hud/5">
-            {/* Replace with <Image src="/me.jpg" ... /> when you have a photo */}
-            <span className="font-heading text-7xl font-black text-hud/80 glow-text">
-              {initials}
-            </span>
+          <div className="relative mx-auto grid aspect-[3/4] w-full max-w-[260px] place-items-center overflow-hidden border border-hud/30 bg-hud/5">
+            {profile.photo ? (
+              <>
+                <Image
+                  src={profile.photo}
+                  alt={`${profile.name}, ${profile.role}`}
+                  fill
+                  sizes="260px"
+                  className="object-cover object-top grayscale-[35%] contrast-110"
+                />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-hud/10 to-transparent mix-blend-normal" />
+              </>
+            ) : (
+              <span className="font-heading text-7xl font-black text-hud/80 glow-text">
+                {initials}
+              </span>
+            )}
             <span className="sweep-line pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-transparent via-hud/25 to-transparent" />
             <span className="absolute left-2 top-2 font-mono text-[10px] text-hud/70">SCAN.ID</span>
             <span className="absolute bottom-2 right-2 font-mono text-[10px] text-emerald-400">MATCH ✓</span>
@@ -61,12 +74,14 @@ export default function About() {
             ))}
           </div>
 
-          <a
-            href={profile.resumeUrl}
-            className="hud-btn hud-btn-outline w-fit px-6 py-3 font-heading text-xs font-bold uppercase tracking-widest"
-          >
-            ⤓ Download résumé
-          </a>
+          {profile.resumeUrl && (
+            <a
+              href={profile.resumeUrl}
+              className="hud-btn hud-btn-outline w-fit px-6 py-3 font-heading text-xs font-bold uppercase tracking-widest"
+            >
+              ⤓ Download résumé
+            </a>
+          )}
         </Reveal>
       </div>
     </section>

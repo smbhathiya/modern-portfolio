@@ -4,9 +4,9 @@ import { profile, socials } from "../data";
 
 const typeWords = [
   profile.role,
-  "UI / UX Engineer",
-  "AI Integrations",
-  "Problem Solver",
+  "Next.js & PostgreSQL",
+  ".NET Backend Engineer",
+  "Cloud & IT Systems",
 ];
 
 export default function Hero() {
@@ -63,7 +63,7 @@ export default function Hero() {
                 <a
                   href={s.url}
                   {...(s.url.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="inline-block py-1 text-foreground/55 transition-colors hover:text-hud"
+                  className="inline-block py-3 text-foreground/55 transition-colors hover:text-hud"
                 >
                   ▸ {s.label}
                 </a>

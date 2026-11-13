@@ -6,14 +6,18 @@ import { profile, socials } from "../data";
 import SectionHeading from "./SectionHeading";
 
 export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sent" | "empty">("idle");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") ?? "");
-    const email = String(data.get("email") ?? "");
-    const message = String(data.get("message") ?? "");
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    if (!name || !message) {
+      setStatus("empty");
+      return;
+    }
     const subject = encodeURIComponent(`Portfolio contact from ${name}`);
     const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
     // Opens the visitor's mail app. Swap for an API route / form service if you prefer.
@@ -30,7 +34,7 @@ export default function Contact() {
         <SectionHeading
           index="05"
           title="Contact"
-          subtitle="Open a secure channel — I usually reply within a day."
+          subtitle="Open a secure channel — let's build something together."
         />
       </Reveal>
 
@@ -45,17 +49,28 @@ export default function Contact() {
               {profile.email}
             </a>
           </div>
+          {profile.phone && (
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-foreground/50">Phone</p>
+              <a
+                href={`tel:${profile.phone}`}
+                className="mt-1 inline-block py-2 text-lg text-foreground/80 transition-colors hover:text-hud"
+              >
+                {profile.phone}
+              </a>
+            </div>
+          )}
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-foreground/50">Location</p>
             <p className="mt-2 text-lg text-foreground/80">{profile.location}</p>
           </div>
-          <ul className="mt-auto space-y-3 font-mono text-sm">
+          <ul className="mt-auto space-y-1 font-mono text-sm">
             {socials.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.url}
                   {...(s.url.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="flex items-center justify-between border-b border-hud/10 pb-2 text-foreground/70 transition hover:text-hud"
+                  className="flex min-h-11 items-center justify-between border-b border-hud/10 text-foreground/70 transition hover:text-hud"
                 >
                   {s.label} <span>↗</span>
                 </a>
@@ -88,7 +103,11 @@ export default function Contact() {
             </label>
             <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="font-mono text-xs text-foreground/45" aria-live="polite">
-                {status === "sent" ? "▸ Transmission ready in your mail app." : "▸ Awaiting input_"}
+                {status === "sent"
+                  ? `▸ Opening your mail app… If nothing opened, email ${profile.email}.`
+                  : status === "empty"
+                    ? "▸ Please fill in your name and message."
+                    : "▸ Awaiting input_"}
               </p>
               <button
                 type="submit"
