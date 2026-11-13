@@ -73,20 +73,59 @@ body {
     inset 0 0 24px rgba(34, 211, 238, 0.06);
 }
 
+/*
+ * Cut-corner edges. clip-path also cuts away the border on the two
+ * chamfered corners, so we redraw those diagonals as gradient lines in the
+ * edge colour (--edge). The 0.75px offsets keep the line ~1px thick along
+ * the 45° cut.
+ */
+@property --edge {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --fill-a {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --fill-b {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+.hud-panel,
+.hud-btn-outline {
+  --cut-tl: linear-gradient(to bottom right, transparent calc(50% - 1.25px), var(--edge) calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px));
+  --cut-br: var(--cut-tl);
+}
+
 /* Panel with cut corners and corner brackets */
 .hud-panel {
+  --cut: 16px;
+  --edge: rgba(34, 211, 238, 0.22);
+  --fill-a: rgba(8, 30, 45, 0.82);
+  --fill-b: rgba(2, 10, 18, 0.72);
   position: relative;
-  background: linear-gradient(160deg, rgba(8, 30, 45, 0.75), rgba(2, 10, 18, 0.6));
-  border: 1px solid rgba(34, 211, 238, 0.22);
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  backdrop-filter: blur(6px);
+  border: 1px solid var(--edge);
+  background:
+    var(--cut-tl) top left / var(--cut) var(--cut) no-repeat border-box,
+    var(--cut-br) bottom right / var(--cut) var(--cut) no-repeat border-box,
+    linear-gradient(160deg, var(--fill-a), var(--fill-b)) border-box;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  /* No backdrop-filter: blur on many large clipped panels over the particle
+     canvas caused unpainted regions and heavy repaints; a denser fill reads the same. */
   transition:
-    border-color 0.3s,
-    background 0.3s;
+    --edge 0.3s,
+    --fill-a 0.3s,
+    --fill-b 0.3s;
 }
-.hud-panel:hover {
-  border-color: rgba(34, 211, 238, 0.6);
-  background: linear-gradient(160deg, rgba(10, 40, 60, 0.85), rgba(2, 12, 22, 0.7));
+.hud-panel:hover,
+.hud-panel:focus-within {
+  --edge: rgba(34, 211, 238, 0.6);
+  --fill-a: rgba(10, 40, 60, 0.9);
+  --fill-b: rgba(2, 12, 22, 0.8);
 }
 .hud-panel::before,
 .hud-panel::after {
@@ -110,9 +149,49 @@ body {
   border-left: 2px solid;
 }
 
-/* Cut-corner button */
-.hud-btn {
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+/* Cut-corner button (filled: add bg-* classes; outlined: add .hud-btn-outline) */
+@layer components {
+  .hud-btn {
+    --cut: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  }
+  .hud-btn:focus-visible {
+    /* clip-path hides outer outlines, so draw the focus ring inside */
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+  }
+  .hud-btn-outline {
+    --edge: rgba(34, 211, 238, 0.6);
+    --fill-a: transparent;
+    color: var(--hud);
+    border: 1px solid var(--edge);
+    background:
+      var(--cut-tl) top left / var(--cut) var(--cut) no-repeat border-box,
+      var(--cut-br) bottom right / var(--cut) var(--cut) no-repeat border-box,
+      linear-gradient(var(--fill-a), var(--fill-a)) border-box;
+    transition:
+      --edge 0.2s,
+      --fill-a 0.2s,
+      color 0.2s;
+  }
+  .hud-btn-outline:hover,
+  .hud-btn-outline:focus-visible {
+    --edge: var(--hud);
+    --fill-a: rgba(34, 211, 238, 0.12);
+    color: #fff;
+  }
+}
+
+/* Keyboard focus ring for everything else */
+@layer base {
+  :where(a, button, [role="button"], summary):focus-visible {
+    outline: 2px solid var(--hud);
+    outline-offset: 3px;
+  }
 }
 
 /* Rotating rings */

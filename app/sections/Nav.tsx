@@ -33,8 +33,9 @@ export default function Nav() {
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    for (const l of links) {
-      const el = document.getElementById(l.id);
+    // "top" (hero) is observed too, so no link stays highlighted at the top of the page
+    for (const id of ["top", ...links.map((l) => l.id)]) {
+      const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
 
@@ -91,7 +92,7 @@ export default function Nav() {
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="grid h-10 w-10 place-items-center border border-hud/40 text-hud md:hidden"
+          className="grid h-10 w-10 place-items-center border border-hud/40 text-hud transition-colors hover:border-hud hover:bg-hud/10 md:hidden"
         >
           <span className="font-mono text-lg">{open ? "×" : "≡"}</span>
         </button>

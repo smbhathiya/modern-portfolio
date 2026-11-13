@@ -11,7 +11,7 @@ export default function About() {
     .toUpperCase();
 
   return (
-    <section id="about" className="relative mx-auto max-w-6xl px-5 py-28">
+    <section id="about" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
       <Reveal>
         <SectionHeading index="01" title="About" subtitle="Subject profile — who I am and what drives me." />
       </Reveal>
@@ -63,7 +63,7 @@ export default function About() {
 
           <a
             href={profile.resumeUrl}
-            className="hud-btn inline-flex w-fit border border-hud/60 px-6 py-3 font-heading text-xs font-bold uppercase tracking-widest text-hud transition hover:bg-hud/10"
+            className="hud-btn hud-btn-outline w-fit px-6 py-3 font-heading text-xs font-bold uppercase tracking-widest"
           >
             ⤓ Download résumé
           </a>

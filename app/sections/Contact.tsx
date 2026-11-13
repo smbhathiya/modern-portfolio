@@ -25,7 +25,7 @@ export default function Contact() {
     "w-full border border-hud/25 bg-background/60 px-4 py-3 font-mono text-sm text-foreground placeholder:text-foreground/30 outline-none transition focus:border-hud focus:shadow-[0_0_14px_rgba(34,211,238,0.25)]";
 
   return (
-    <section id="contact" className="relative mx-auto max-w-6xl px-5 py-28">
+    <section id="contact" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
       <Reveal>
         <SectionHeading
           index="05"
@@ -92,7 +92,7 @@ export default function Contact() {
               </p>
               <button
                 type="submit"
-                className="hud-btn bg-hud px-8 py-3 font-heading text-sm font-bold uppercase tracking-widest text-background shadow-[0_0_24px_rgba(34,211,238,0.4)] transition hover:bg-white"
+                className="hud-btn w-full bg-hud px-8 py-3 font-heading text-sm font-bold uppercase tracking-widest text-background transition-colors hover:bg-white sm:w-auto"
               >
                 Transmit
               </button>
