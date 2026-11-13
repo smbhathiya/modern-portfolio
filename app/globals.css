@@ -60,7 +60,7 @@ body {
   );
 }
 
-.glow-text {
+@utility glow-text {
   text-shadow:
     0 0 8px rgba(34, 211, 238, 0.7),
     0 0 28px rgba(34, 211, 238, 0.35);

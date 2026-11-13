@@ -20,9 +20,53 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const title = `${profile.name} — ${profile.role}`;
+
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
+  metadataBase: new URL(profile.siteUrl),
+  title: {
+    default: title,
+    template: `%s | ${profile.name}`,
+  },
   description: profile.tagline,
+  keywords: [
+    profile.name,
+    profile.role,
+    "portfolio",
+    "web developer",
+    "React",
+    "Next.js",
+    "TypeScript",
+  ],
+  authors: [{ name: profile.name, url: profile.siteUrl }],
+  creator: profile.name,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: profile.name,
+    title,
+    description: profile.tagline,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: profile.tagline,
+  },
 };
 
 export const viewport: Viewport = {

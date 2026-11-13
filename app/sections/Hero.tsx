@@ -62,8 +62,7 @@ export default function Hero() {
               <li key={s.label}>
                 <a
                   href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(s.url.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
                   className="text-foreground/50 transition hover:text-hud"
                 >
                   ▸ {s.label}
@@ -75,16 +74,6 @@ export default function Hero() {
 
         <div className="relative mx-auto w-full max-w-[480px]">
           <HudCore size={480} />
-          <div className="pointer-events-none absolute -left-2 top-6 hidden font-mono text-[10px] leading-5 text-hud/60 sm:block">
-            <p>CORE.TEMP ··· 36.6°</p>
-            <p>NEURAL.LINK ··· 98%</p>
-            <p>UPTIME ··· ∞</p>
-          </div>
-          <div className="pointer-events-none absolute -right-2 bottom-6 hidden text-right font-mono text-[10px] leading-5 text-hud/60 sm:block">
-            <p>LOC ··· {profile.location.toUpperCase()}</p>
-            <p>STATUS ··· OPEN TO WORK</p>
-            <p>MODE ··· CREATIVE</p>
-          </div>
         </div>
       </div>
 

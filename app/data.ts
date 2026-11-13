@@ -6,6 +6,9 @@
 export const profile = {
   name: "Your Name",
   handle: "YOURNAME",
+  // Canonical public URL of the site (no trailing slash). Used for metadata,
+  // canonical links, sitemap, robots and JSON-LD. Replace before deploying.
+  siteUrl: "https://example.com",
   role: "Full-Stack Developer",
   tagline: "I build intelligent, fast and beautiful web experiences.",
   location: "Your City, Country",
