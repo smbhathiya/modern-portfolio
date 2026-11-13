@@ -35,7 +35,7 @@ export default function Skills() {
         <SectionHeading
           index="02"
           title="Skills"
-          subtitle="Capability matrix — the tools and systems I work with every day."
+          subtitle="Capability matrix - the tools and systems I work with every day."
         />
       </Reveal>
 

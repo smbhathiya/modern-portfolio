@@ -10,7 +10,7 @@ export default function Projects() {
         <SectionHeading
           index="03"
           title="Projects"
-          subtitle="Mission archive — selected work I've designed and built."
+          subtitle="Mission archive - selected work I've designed and built."
         />
       </Reveal>
 

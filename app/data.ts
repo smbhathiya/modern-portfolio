@@ -1,5 +1,5 @@
 ﻿// ─────────────────────────────────────────────────────────────
-//  PORTFOLIO CONTENT — single source of truth for the whole site.
+//  PORTFOLIO CONTENT - single source of truth for the whole site.
 //  Imported from the previous portfolio (C:\Users\user\Desktop\ME\Web\portfolio).
 // ─────────────────────────────────────────────────────────────
 
@@ -16,7 +16,7 @@ export const profile = {
   email: "info@bhathiya.dev",
   phone: "+94758041606",
   photo: "/bhathiya-lakshan.jpg",
-  // No résumé link yet — set a URL (e.g. "/resume.pdf") to show the download button.
+  // No résumé link yet - set a URL (e.g. "/resume.pdf") to show the download button.
   resumeUrl: "",
   about: [
     "I'm a Full Stack Software Engineer from Sri Lanka, currently driving digital innovation at Ishara Madhushan Online School (IMOS) and Digi Pro Solutions.",
@@ -100,7 +100,7 @@ export const projects: Project[] = [
     code: "PRJ-01",
     title: "Beez PDF Studio",
     description:
-      "A fast desktop app for working with PDFs, written in Rust — everything runs locally, no uploads. Organize, merge, split, compress, protect and unlock PDFs, convert images losslessly, and edit links and properties, with live page thumbnails and a Windows 11-style UI.",
+      "A fast desktop app for working with PDFs, written in Rust - everything runs locally, no uploads. Organize, merge, split, compress, protect and unlock PDFs, convert images losslessly, and edit links and properties, with live page thumbnails and a Windows 11-style UI.",
     tags: ["Rust", "Desktop app", "Open source"],
     live: "https://github.com/smbhathiya/beez_pdf_studio/releases/latest",
     liveLabel: "Download",
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     code: "PRJ-02",
     title: "UtilBee",
     description:
-      "Simple, fast and free tools for everyday tasks right in your browser — a collection of utilities crafted for daily developer and general workflows.",
+      "Simple, fast and free tools for everyday tasks right in your browser - a collection of utilities crafted for daily developer and general workflows.",
     tags: ["Web", "Utility tools"],
     image: "/projects/toolkit.jpg",
     live: "https://utilbee.bhathiya.dev",
@@ -180,7 +180,7 @@ export const projects: Project[] = [
     code: "SYS-02",
     title: "HR & Automated Payroll Platform",
     description:
-      "Internal system managing 50+ employees' lifecycles — automated salary calculations, attendance tracking and leave management at IMOS.",
+      "Internal system managing 50+ employees' lifecycles - automated salary calculations, attendance tracking and leave management at IMOS.",
     tags: ["Full Stack", "Internal"],
     live: "",
     repo: "",
@@ -220,35 +220,35 @@ export const projects: Project[] = [
 
 export const experience = [
   {
-    period: "Apr 2025 — Present",
+    period: "Apr 2025 - Present",
     title: "Software Engineer",
     org: "Ishara Madhushan Online School (IMOS)",
     detail:
       "Architecting and maintaining the full digital ecosystem of a leading online education academy (50+ employees): mission-critical internal software and full-stack web apps with Next.js and PostgreSQL, plus IT systems, networks and cloud infrastructure on Vercel and Cloudflare.",
   },
   {
-    period: "Apr 2025 — Present",
+    period: "Apr 2025 - Present",
     title: "Software Engineer",
     org: "Digi Pro Solutions",
     detail:
       "Developing scalable software and leading technical architecture for client projects, building high-performance web apps that streamline complex business processes.",
   },
   {
-    period: "Aug 2024 — Apr 2025",
+    period: "Aug 2024 - Apr 2025",
     title: ".NET Backend Developer Intern",
     org: "Nanosoft Global",
     detail:
       "Engineered backend services in the .NET ecosystem: scalable APIs, optimized database queries and core business logic in an agile team.",
   },
   {
-    period: "2024 — 2025",
+    period: "2024 - 2025",
     title: "BSc (Hons) in Software Engineering",
     org: "Cardiff Metropolitan University",
     detail:
       "Focus on modern web development, software architecture and project management.",
   },
   {
-    period: "2022 — 2024",
+    period: "2022 - 2024",
     title: "Higher Diploma in Computing and Software Engineering",
     org: "Cardiff Metropolitan University",
     detail:

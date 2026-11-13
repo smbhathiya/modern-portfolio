@@ -14,7 +14,7 @@ export default function About() {
   return (
     <section id="about" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
       <Reveal>
-        <SectionHeading index="01" title="About" subtitle="Subject profile — who I am and what drives me." />
+        <SectionHeading index="01" title="About" subtitle="Subject profile - who I am and what drives me." />
       </Reveal>
 
       <div className="grid gap-8 lg:grid-cols-[320px_1fr]">

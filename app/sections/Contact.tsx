@@ -19,7 +19,7 @@ export default function Contact() {
       return;
     }
     const subject = encodeURIComponent(`Portfolio contact from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+    const body = encodeURIComponent(`${message}\n\n- ${name} (${email})`);
     // Opens the visitor's mail app. Swap for an API route / form service if you prefer.
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setStatus("sent");
@@ -34,7 +34,7 @@ export default function Contact() {
         <SectionHeading
           index="05"
           title="Contact"
-          subtitle="Open a secure channel — let's build something together."
+          subtitle="Open a secure channel - let's build something together."
         />
       </Reveal>
 
