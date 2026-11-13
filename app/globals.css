@@ -1,26 +1,292 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #02060d;
+  --foreground: #d6f6ff;
+  --hud: #22d3ee;
+  --hud-2: #38bdf8;
+  --hud-warm: #fbbf24;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-hud: var(--hud);
+  --color-hud-2: var(--hud-2);
+  --color-hud-warm: var(--hud-warm);
+  --font-sans: var(--font-display);
+  --font-heading: var(--font-orbitron);
+  --font-mono: var(--font-mono-hud);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: #fff;
+}
+
+/* Background grid */
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* CRT scanlines overlay */
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.022) 0px,
+    rgba(255, 255, 255, 0.022) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.glow-text {
+  text-shadow:
+    0 0 8px rgba(34, 211, 238, 0.7),
+    0 0 28px rgba(34, 211, 238, 0.35);
+}
+
+.glow-box {
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.25),
+    0 0 24px rgba(34, 211, 238, 0.12),
+    inset 0 0 24px rgba(34, 211, 238, 0.06);
+}
+
+/* Panel with cut corners and corner brackets */
+.hud-panel {
+  position: relative;
+  background: linear-gradient(160deg, rgba(8, 30, 45, 0.75), rgba(2, 10, 18, 0.6));
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  backdrop-filter: blur(6px);
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.hud-panel:hover {
+  border-color: rgba(34, 211, 238, 0.6);
+  background: linear-gradient(160deg, rgba(10, 40, 60, 0.85), rgba(2, 12, 22, 0.7));
+}
+.hud-panel::before,
+.hud-panel::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  color: var(--hud);
+  pointer-events: none;
+}
+.hud-panel::before {
+  top: 6px;
+  right: 6px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.hud-panel::after {
+  bottom: 6px;
+  left: 6px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+/* Cut-corner button */
+.hud-btn {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* Rotating rings */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.spin-slow {
+  animation: spin 24s linear infinite;
+}
+.spin-med {
+  animation: spin 12s linear infinite;
+}
+.spin-rev {
+  animation: spin-rev 18s linear infinite;
+}
+
+@keyframes pulse-core {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+.pulse-core {
+  animation: pulse-core 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateY(-10vh);
+  }
+  100% {
+    transform: translateY(110vh);
+  }
+}
+.sweep-line {
+  animation: sweep 7s linear infinite;
+}
+
+@keyframes flicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  80%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  22%,
+  81% {
+    opacity: 0.4;
+  }
+}
+.flicker {
+  animation: flicker 4s infinite;
+}
+
+/* Glitch heading */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.glitch::before {
+  color: #f0abfc;
+  animation: glitch-a 5s infinite steps(1);
+}
+.glitch::after {
+  color: var(--hud-2);
+  animation: glitch-b 5s infinite steps(1);
+}
+@keyframes glitch-a {
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  93% {
+    opacity: 0.7;
+    transform: translate(-3px, 1px);
+    clip-path: inset(10% 0 55% 0);
+  }
+  95% {
+    opacity: 0.7;
+    transform: translate(2px, -1px);
+    clip-path: inset(60% 0 10% 0);
+  }
+}
+@keyframes glitch-b {
+  0%,
+  93%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  94% {
+    opacity: 0.7;
+    transform: translate(3px, 0);
+    clip-path: inset(40% 0 30% 0);
+  }
+  96% {
+    opacity: 0.7;
+    transform: translate(-2px, 1px);
+    clip-path: inset(5% 0 75% 0);
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Skill bar fill */
+.bar-fill {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+}
+.is-visible .bar-fill {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .bar-fill {
+    transform: scaleX(1);
+  }
 }
