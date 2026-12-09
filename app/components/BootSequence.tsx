@@ -123,7 +123,7 @@ export default function BootSequence() {
         className="pointer-events-none absolute inset-0 opacity-30"
         style={{
           backgroundImage:
-            'repeating-linear-gradient(0deg, rgba(34,211,238,0.08) 0px, rgba(34,211,238,0.08) 1px, transparent 1px, transparent 3px)',
+            'repeating-linear-gradient(0deg, rgb(var(--hud-rgb) / 0.08) 0px, rgb(var(--hud-rgb) / 0.08) 1px, transparent 1px, transparent 3px)',
         }}
       />
       <div
@@ -165,7 +165,7 @@ export default function BootSequence() {
 
         <div className="mt-6 h-1.5 w-full overflow-hidden border border-hud/40 bg-hud/5">
           <div
-            className="h-full bg-hud shadow-[0_0_12px_#22d3ee]"
+            className="h-full bg-hud shadow-[0_0_12px_var(--hud)]"
             style={{ width: `${pct}%`, transition: 'width 80ms linear' }}
           />
         </div>

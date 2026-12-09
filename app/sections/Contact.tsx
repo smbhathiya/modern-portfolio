@@ -26,13 +26,13 @@ export default function Contact() {
   }
 
   const field =
-    "w-full border border-hud/25 bg-background/60 px-4 py-3 font-mono text-sm text-foreground placeholder:text-foreground/30 outline-none transition focus:border-hud focus:shadow-[0_0_14px_rgba(34,211,238,0.25)]";
+    "w-full border border-hud/25 bg-background/60 px-4 py-3 font-mono text-sm text-foreground placeholder:text-foreground/30 outline-none transition focus:border-hud focus:shadow-[0_0_14px_rgb(var(--hud-rgb) / 0.25)]";
 
   return (
     <section id="contact" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
       <Reveal>
         <SectionHeading
-          index="05"
+          index="06"
           title="Contact"
           subtitle="Open a secure channel - let's build something together."
         />

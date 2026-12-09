@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Reveal from "../components/Reveal";
-import { profile } from "../data";
+import { principles, profile } from "../data";
 import SectionHeading from "./SectionHeading";
 
 export default function About() {
@@ -20,14 +20,14 @@ export default function About() {
       <div className="grid gap-8 lg:grid-cols-[320px_1fr]">
         <Reveal className="hud-panel p-6">
           <div className="relative mx-auto grid aspect-[3/4] w-full max-w-[260px] place-items-center overflow-hidden border border-hud/30 bg-hud/5">
-            {profile.photo ? (
+            {profile.cutout || profile.photo ? (
               <>
                 <Image
-                  src={profile.photo}
+                  src={profile.cutout ?? profile.photo}
                   alt={`${profile.name}, ${profile.role}`}
                   fill
                   sizes="260px"
-                  className="object-cover object-top grayscale-[35%] contrast-110"
+                  className="object-cover object-top contrast-110"
                 />
                 <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-hud/10 to-transparent mix-blend-normal" />
               </>
@@ -70,6 +70,20 @@ export default function About() {
                 <p className="mt-2 font-mono text-xs uppercase tracking-widest text-foreground/55">
                   {s.label}
                 </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            {principles.map((p, i) => (
+              <div key={p.title} className="border-l border-hud/30 pl-4">
+                <p className="font-mono text-xs tracking-widest text-hud-warm">
+                  PRINCIPLE 0{i + 1}
+                </p>
+                <p className="mt-1 font-heading text-sm font-bold uppercase tracking-wide text-white">
+                  {p.title}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/60">{p.description}</p>
               </div>
             ))}
           </div>

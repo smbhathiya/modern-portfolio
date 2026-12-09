@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Orbitron, Rajdhani, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { profile } from "./data";
+import { profile, seoKeywords } from "./data";
+import { SeasonalProvider } from "./components/Seasonal";
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
@@ -29,15 +30,7 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description: profile.tagline,
-  keywords: [
-    profile.name,
-    profile.role,
-    "portfolio",
-    "web developer",
-    "React",
-    "Next.js",
-    "TypeScript",
-  ],
+  keywords: seoKeywords,
   authors: [{ name: profile.name, url: profile.siteUrl }],
   creator: profile.name,
   alternates: {
@@ -81,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${orbitron.variable} ${rajdhani.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="scanlines min-h-full flex flex-col font-sans text-[17px]">
-        {children}
+        <SeasonalProvider>{children}</SeasonalProvider>
       </body>
     </html>
   );

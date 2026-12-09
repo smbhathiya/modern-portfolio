@@ -7,6 +7,7 @@ import Footer from "./sections/Footer";
 import Hero from "./sections/Hero";
 import Nav from "./sections/Nav";
 import Projects from "./sections/Projects";
+import Services from "./sections/Services";
 import Skills from "./sections/Skills";
 import { profile, skillGroups, socials } from "./data";
 
@@ -39,6 +40,11 @@ const jsonLd = {
       sameAs: socials
         .filter((s) => !s.url.startsWith("mailto:"))
         .map((s) => s.url),
+      worksFor: [
+        { "@type": "Organization", name: "Ishara Madhushan Online School (IMOS)" },
+        { "@type": "Organization", name: "Digi Pro Solutions" },
+      ],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Cardiff Metropolitan University" },
       knowsAbout: skillGroups.flatMap((g) => g.skills.map((s) => s.name)),
     },
   ],
@@ -60,6 +66,7 @@ export default function Home() {
         <Hero />
         <About />
         <Skills />
+        <Services />
         <Projects />
         <Experience />
         <Contact />

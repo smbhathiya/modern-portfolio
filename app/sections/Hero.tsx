@@ -1,6 +1,10 @@
+"use client";
+
 import HudCore from "../components/HudCore";
 import Typewriter from "../components/Typewriter";
 import { profile, socials } from "../data";
+import { useSeasonal } from "../components/Seasonal";
+import { SEASON_LABEL } from "../season";
 
 const typeWords = [
   profile.role,
@@ -10,6 +14,7 @@ const typeWords = [
 ];
 
 export default function Hero() {
+  const { season, snowEnabled } = useSeasonal();
   return (
     <section
       id="top"
@@ -21,7 +26,7 @@ export default function Hero() {
         <div>
           <p className="flicker mb-6 inline-flex max-w-full items-center gap-2 border border-hud/30 bg-hud/5 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-hud sm:text-xs sm:tracking-[0.3em]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-            System online · Identity verified
+            System online · Identity verified{season && snowEnabled ? ` · ${SEASON_LABEL[season]}` : ""}
           </p>
 
           <p className="mb-3 font-mono text-sm text-foreground/60">
