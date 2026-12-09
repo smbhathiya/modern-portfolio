@@ -88,18 +88,18 @@ export default function HudCore({ size = 440 }: { size?: number }) {
       <defs>
         <radialGradient id="hc-core" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#ecfeff" />
-          <stop offset="25%" stopColor="#67e8f9" />
-          <stop offset="60%" stopColor="#22d3ee" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+          <stop offset="25%" stopColor="var(--hud-light)" />
+          <stop offset="60%" stopColor="var(--hud)" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="var(--hud)" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="hc-halo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.18" />
+          <stop offset="0%" stopColor="var(--hud)" stopOpacity="0.18" />
           <stop offset="70%" stopColor="#0ea5e9" stopOpacity="0.05" />
           <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="hc-sweep" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0" />
-          <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.35" />
+          <stop offset="0%" stopColor="var(--hud)" stopOpacity="0" />
+          <stop offset="100%" stopColor="var(--hud)" stopOpacity="0.35" />
         </linearGradient>
         <filter id="hc-glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="2.4" result="b" />
@@ -119,7 +119,7 @@ export default function HudCore({ size = 440 }: { size?: number }) {
 
       {/* outer tick ring */}
       <g className="hc-spin" style={spin(60)} filter="url(#hc-glow)">
-        <circle cx={C} cy={C} r={208} fill="none" stroke="#22d3ee" strokeOpacity="0.35" strokeWidth="1" />
+        <circle cx={C} cy={C} r={208} fill="none" stroke="var(--hud)" strokeOpacity="0.35" strokeWidth="1" />
         {OUTER_TICKS.map((t, i) => (
           <line
             key={i}
@@ -127,7 +127,7 @@ export default function HudCore({ size = 440 }: { size?: number }) {
             y1={t.y1}
             x2={t.x2}
             y2={t.y2}
-            stroke={t.major ? '#67e8f9' : '#22d3ee'}
+            stroke={t.major ? 'var(--hud-light)' : 'var(--hud)'}
             strokeOpacity={t.major ? 0.95 : 0.45}
             strokeWidth={t.major ? 1.6 : 0.8}
           />
@@ -136,7 +136,7 @@ export default function HudCore({ size = 440 }: { size?: number }) {
 
       {/* orbiting readout text */}
       <g className="hc-spin" style={spin(40, true)}>
-        <text fontSize="9" letterSpacing="3" fill="#38bdf8" fillOpacity="0.7">
+        <text fontSize="9" letterSpacing="3" fill="var(--hud-2)" fillOpacity="0.7">
           <textPath href="#hc-textpath">
             NEURAL.LINK // CORE ONLINE // SIGNAL 98.6% // SYNC STABLE // LATENCY 4MS // MODULES 12/12 //
           </textPath>
@@ -150,7 +150,7 @@ export default function HudCore({ size = 440 }: { size?: number }) {
           cy={C}
           r={176}
           fill="none"
-          stroke="#38bdf8"
+          stroke="var(--hud-2)"
           strokeOpacity="0.55"
           strokeWidth="1.2"
           strokeDasharray="2 6"
@@ -160,7 +160,7 @@ export default function HudCore({ size = 440 }: { size?: number }) {
           cy={C}
           r={168}
           fill="none"
-          stroke="#22d3ee"
+          stroke="var(--hud)"
           strokeOpacity="0.25"
           strokeWidth="0.8"
           strokeDasharray="40 10 4 10"
@@ -174,7 +174,7 @@ export default function HudCore({ size = 440 }: { size?: number }) {
             key={i}
             d={arc(154, a, b)}
             fill="none"
-            stroke={i % 2 ? '#38bdf8' : '#22d3ee'}
+            stroke={i % 2 ? 'var(--hud-2)' : 'var(--hud)'}
             strokeOpacity={i % 2 ? 0.55 : 0.85}
             strokeWidth={i % 2 ? 3 : 7}
             strokeLinecap="butt"
@@ -192,7 +192,7 @@ export default function HudCore({ size = 440 }: { size?: number }) {
 
       {/* inner fine tick ring */}
       <g className="hc-spin" style={spin(30, true)}>
-        <circle cx={C} cy={C} r={133} fill="none" stroke="#22d3ee" strokeOpacity="0.3" strokeWidth="0.6" />
+        <circle cx={C} cy={C} r={133} fill="none" stroke="var(--hud)" strokeOpacity="0.3" strokeWidth="0.6" />
         {INNER_TICKS.map((t, i) => (
           <line
             key={i}
@@ -200,7 +200,7 @@ export default function HudCore({ size = 440 }: { size?: number }) {
             y1={t.y1}
             x2={t.x2}
             y2={t.y2}
-            stroke="#22d3ee"
+            stroke="var(--hud)"
             strokeOpacity={t.major ? 0.9 : 0.4}
             strokeWidth={t.major ? 1.2 : 0.6}
           />
@@ -214,23 +214,23 @@ export default function HudCore({ size = 440 }: { size?: number }) {
           fill="url(#hc-sweep)"
           transform={`rotate(-50 ${C} ${C})`}
         />
-        <line x1={C} y1={C} x2={polar(124, 0).x} y2={polar(124, 0).y} stroke="#67e8f9" strokeOpacity="0.8" strokeWidth="1" />
+        <line x1={C} y1={C} x2={polar(124, 0).x} y2={polar(124, 0).y} stroke="var(--hud-light)" strokeOpacity="0.8" strokeWidth="1" />
       </g>
 
       {/* orbiting nodes */}
       <g className="hc-spin" style={spin(14)}>
-        <circle cx={C} cy={C} r={112} fill="none" stroke="#38bdf8" strokeOpacity="0.18" strokeWidth="0.8" />
+        <circle cx={C} cy={C} r={112} fill="none" stroke="var(--hud-2)" strokeOpacity="0.18" strokeWidth="0.8" />
         {NODES.map((p, i) => (
           <g key={i} filter="url(#hc-glow)">
-            <circle cx={p.x} cy={p.y} r={i === 0 ? 4 : 2.6} fill={i === 0 ? '#fbbf24' : '#67e8f9'} />
-            <circle cx={p.x} cy={p.y} r={8} fill="none" stroke="#22d3ee" strokeOpacity="0.4" strokeWidth="0.6" />
+            <circle cx={p.x} cy={p.y} r={i === 0 ? 4 : 2.6} fill={i === 0 ? '#fbbf24' : 'var(--hud-light)'} />
+            <circle cx={p.x} cy={p.y} r={8} fill="none" stroke="var(--hud)" strokeOpacity="0.4" strokeWidth="0.6" />
           </g>
         ))}
       </g>
       <g className="hc-spin" style={spin(8, true)}>
-        <circle cx={C} cy={C} r={88} fill="none" stroke="#22d3ee" strokeOpacity="0.35" strokeWidth="0.8" strokeDasharray="1 4" />
+        <circle cx={C} cy={C} r={88} fill="none" stroke="var(--hud)" strokeOpacity="0.35" strokeWidth="0.8" strokeDasharray="1 4" />
         {NODES_2.map((p, i) => (
-          <rect key={i} x={p.x - 2.5} y={p.y - 2.5} width="5" height="5" fill="#38bdf8" transform={`rotate(45 ${p.x} ${p.y})`} />
+          <rect key={i} x={p.x - 2.5} y={p.y - 2.5} width="5" height="5" fill="var(--hud-2)" transform={`rotate(45 ${p.x} ${p.y})`} />
         ))}
       </g>
 
@@ -239,15 +239,15 @@ export default function HudCore({ size = 440 }: { size?: number }) {
         <polygon
           points={[0, 60, 120, 180, 240, 300].map((d) => `${polar(64, d).x},${polar(64, d).y}`).join(' ')}
           fill="none"
-          stroke="#22d3ee"
+          stroke="var(--hud)"
           strokeOpacity="0.5"
           strokeWidth="1"
         />
-        <path d={arc(56, 200, 340)} fill="none" stroke="#38bdf8" strokeWidth="2" strokeOpacity="0.7" />
+        <path d={arc(56, 200, 340)} fill="none" stroke="var(--hud-2)" strokeWidth="2" strokeOpacity="0.7" />
       </g>
 
       {/* static crosshair */}
-      <g stroke="#22d3ee" strokeOpacity="0.35" strokeWidth="0.7">
+      <g stroke="var(--hud)" strokeOpacity="0.35" strokeWidth="0.7">
         <line x1={C - 46} y1={C} x2={C - 20} y2={C} />
         <line x1={C + 20} y1={C} x2={C + 46} y2={C} />
         <line x1={C} y1={C - 46} x2={C} y2={C - 20} />
@@ -260,11 +260,11 @@ export default function HudCore({ size = 440 }: { size?: number }) {
         <circle cx={C} cy={C} r={26} fill="url(#hc-core)" />
         <circle cx={C} cy={C} r={10} fill="#ecfeff" filter="url(#hc-glow)" />
       </g>
-      <circle cx={C} cy={C} r={32} fill="none" stroke="#67e8f9" strokeOpacity="0.6" strokeWidth="0.8" className="hc-blink" />
+      <circle cx={C} cy={C} r={32} fill="none" stroke="var(--hud-light)" strokeOpacity="0.6" strokeWidth="0.8" className="hc-blink" />
 
       {/* cardinal readouts */}
       {/* fontSize 11 in a 440 viewBox ≥ 10px whenever shown (≥ 400px wide) */}
-      <g className="hc-readout hc-flicker" fontSize="11" fill="#67e8f9" fillOpacity="0.8" textAnchor="middle">
+      <g className="hc-readout hc-flicker" fontSize="11" fill="var(--hud-light)" fillOpacity="0.8" textAnchor="middle">
         {LABEL_DEGS.map((d) => {
           const p = polar(228, d);
           return (
@@ -274,7 +274,7 @@ export default function HudCore({ size = 440 }: { size?: number }) {
           );
         })}
       </g>
-      <g className="hc-readout" fontSize="11" fill="#22d3ee" fillOpacity="0.75" letterSpacing="1">
+      <g className="hc-readout" fontSize="11" fill="var(--hud)" fillOpacity="0.75" letterSpacing="1">
         <text x="4" y="16">SYS.CORE v2.6</text>
         <text x="4" y="32" fill="#fbbf24" fillOpacity="0.85" className="hc-blink">
           ● ACTIVE
