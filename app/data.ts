@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import projectsData, { type Project as ProjectSource } from "./projects-data";
-import { processSteps, servicesData } from "./services-data";
+import { processSteps, servicesData, servicesFaqs } from "./services-data";
 
 export const profile = {
   name: "Bhathiya Lakshan",
@@ -141,6 +141,13 @@ export const services = servicesData.map((s) => ({
 }));
 
 export const workProcess = processSteps;
+export const faqs = servicesFaqs;
+
+// Search-snippet friendly description (<= ~160 chars) used for <meta> and social cards.
+export const seoDescription =
+  "Software Engineer in Sri Lanka specializing in React, Next.js, TypeScript and Node.js. I build custom LMS, payroll, CRM and cloud systems for businesses.";
+
+export const twitterHandle = "@smbhathiya";
 
 export const principles = [
   {
