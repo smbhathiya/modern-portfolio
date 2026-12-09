@@ -76,7 +76,7 @@ export default function Nav() {
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
-          {links.map((l, i) => (
+          {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
@@ -114,7 +114,7 @@ export default function Nav() {
 
       {open && (
         <ul className="border-t border-hud/20 px-5 py-4 md:hidden">
-          {links.map((l, i) => (
+          {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
