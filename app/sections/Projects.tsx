@@ -8,7 +8,7 @@ export default function Projects() {
     <section id="projects" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
       <Reveal>
         <SectionHeading
-          index="03"
+          index="04"
           title="Projects"
           subtitle="Mission archive - selected work I've designed and built."
         />
@@ -75,10 +75,26 @@ export default function Projects() {
                 <h3 className="font-heading text-xl font-bold uppercase tracking-wide text-white transition group-hover:text-hud group-hover:glow-text sm:text-2xl">
                   {p.title}
                 </h3>
-                <p className="mt-4 flex-1 leading-relaxed text-foreground/65">{p.description}</p>
+                {p.tagline && (
+                  <p className="mt-2 font-mono text-xs uppercase tracking-widest text-hud/80">
+                    {p.tagline}
+                  </p>
+                )}
+                <p className="mt-4 leading-relaxed text-foreground/65">{p.description}</p>
+                {p.features && p.features.length > 0 && (
+                  <ul className="mt-4 space-y-1.5 text-sm text-foreground/70">
+                    {p.features.slice(0, 4).map((f) => (
+                      <li key={f} className="flex gap-2">
+                        <span aria-hidden="true" className="text-hud">▸</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="flex-1" />
 
                 <ul className="mt-6 flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
+                  {[...(p.stack ?? []), ...p.tags.filter((t) => !(p.stack ?? []).includes(t))].map((t) => (
                     <li
                       key={t}
                       className="border border-hud/25 bg-hud/5 px-2.5 py-1 font-mono text-[11px] text-hud/90"

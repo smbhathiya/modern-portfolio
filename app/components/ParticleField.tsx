@@ -26,6 +26,28 @@ export default function ParticleField() {
     let particles: Particle[] = [];
     const mouse = { x: -9999, y: -9999, active: false };
 
+    // Colours follow the active theme / season (CSS variables on <html>).
+    let rgb = '34,211,238';
+    let rgb2 = '56,189,248';
+    let rgbLight = '103,232,249';
+    const readColors = () => {
+      const cs = getComputedStyle(document.documentElement);
+      const pick = (name: string, fallback: string) =>
+        cs.getPropertyValue(name).trim().replace(/\s+/g, ',') || fallback;
+      rgb = pick('--hud-rgb', rgb);
+      rgb2 = pick('--hud-2-rgb', rgb2);
+      rgbLight = pick('--hud-light-rgb', rgbLight);
+    };
+    readColors();
+    const themeObserver = new MutationObserver(() => {
+      readColors();
+      if (reduced || document.hidden) draw();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-season'],
+    });
+
     const seed = () => {
       const count = Math.min(MAX_PARTICLES, Math.max(24, Math.round((width * height) / 16000)));
       particles = Array.from({ length: count }, () => ({
@@ -96,7 +118,7 @@ export default function ParticleField() {
           const d2 = dx * dx + dy * dy;
           if (d2 < LINK_DIST * LINK_DIST) {
             const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.35;
-            ctx.strokeStyle = `rgba(34,211,238,${alpha})`;
+            ctx.strokeStyle = `rgba(${rgb},${alpha})`;
             ctx.lineWidth = 0.6;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -109,7 +131,7 @@ export default function ParticleField() {
           const dy = a.y - mouse.y;
           const d = Math.sqrt(dx * dx + dy * dy);
           if (d < MOUSE_DIST) {
-            ctx.strokeStyle = `rgba(56,189,248,${(1 - d / MOUSE_DIST) * 0.5})`;
+            ctx.strokeStyle = `rgba(${rgb2},${(1 - d / MOUSE_DIST) * 0.5})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -119,8 +141,8 @@ export default function ParticleField() {
         }
       }
       for (const p of particles) {
-        ctx.fillStyle = 'rgba(103,232,249,0.85)';
-        ctx.shadowColor = '#22d3ee';
+        ctx.fillStyle = `rgba(${rgbLight},0.85)`;
+        ctx.shadowColor = `rgb(${rgb})`;
         ctx.shadowBlur = 6;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -198,6 +220,7 @@ export default function ParticleField() {
     return () => {
       cancelAnimationFrame(raf);
       raf = 0;
+      themeObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);

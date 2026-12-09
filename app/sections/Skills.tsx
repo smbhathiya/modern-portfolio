@@ -11,7 +11,7 @@ function SkillBar({ s }: { s: Skill & { level: number } }) {
       </div>
       <div className="h-1.5 w-full overflow-hidden bg-hud/10">
         <div
-          className="bar-fill h-full bg-gradient-to-r from-hud-2 to-hud shadow-[0_0_10px_#22d3ee]"
+          className="bar-fill h-full bg-gradient-to-r from-hud-2 to-hud shadow-[0_0_10px_var(--hud)]"
           style={{ width: `${s.level}%` }}
         />
       </div>
@@ -22,7 +22,7 @@ function SkillBar({ s }: { s: Skill & { level: number } }) {
 function SkillChip({ s }: { s: Skill }) {
   return (
     <li className="flex items-center gap-2 border border-hud/20 bg-hud/5 px-3 py-2 font-mono text-xs text-foreground/80 transition-colors hover:border-hud/60 hover:text-hud">
-      <span className="h-1 w-1 shrink-0 bg-hud shadow-[0_0_6px_#22d3ee]" />
+      <span className="h-1 w-1 shrink-0 bg-hud shadow-[0_0_6px_var(--hud)]" />
       <span className="whitespace-nowrap">{s.name}</span>
     </li>
   );

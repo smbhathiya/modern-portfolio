@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Orbitron, Rajdhani, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { profile } from "./data";
+import { profile, seoDescription, seoKeywords, twitterHandle } from "./data";
+import { SeasonalProvider } from "./components/Seasonal";
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
@@ -20,7 +21,7 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const title = `${profile.name} - ${profile.role}`;
+const title = `${profile.name} | ${profile.role}, Sri Lanka`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -28,18 +29,14 @@ export const metadata: Metadata = {
     default: title,
     template: `%s | ${profile.name}`,
   },
-  description: profile.tagline,
-  keywords: [
-    profile.name,
-    profile.role,
-    "portfolio",
-    "web developer",
-    "React",
-    "Next.js",
-    "TypeScript",
-  ],
+  description: seoDescription,
+  keywords: seoKeywords,
+  category: "technology",
+  applicationName: profile.name,
   authors: [{ name: profile.name, url: profile.siteUrl }],
   creator: profile.name,
+  publisher: profile.name,
+  formatDetection: { email: false, address: false, telephone: false },
   alternates: {
     canonical: "/",
   },
@@ -59,13 +56,22 @@ export const metadata: Metadata = {
     url: "/",
     siteName: profile.name,
     title,
-    description: profile.tagline,
+    description: seoDescription,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
+    site: twitterHandle,
+    creator: twitterHandle,
     title,
-    description: profile.tagline,
+    description: seoDescription,
+  },
+  // Set these env vars in Vercel after adding the site to Search Console / Bing.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
   },
 };
 
@@ -81,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${orbitron.variable} ${rajdhani.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="scanlines min-h-full flex flex-col font-sans text-[17px]">
-        {children}
+        <SeasonalProvider>{children}</SeasonalProvider>
       </body>
     </html>
   );

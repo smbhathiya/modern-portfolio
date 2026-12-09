@@ -3,16 +3,32 @@
 :root {
   --background: #02060d;
   --foreground: #d6f6ff;
-  --hud: #22d3ee;
-  --hud-2: #38bdf8;
-  --hud-warm: #fbbf24;
+  /* Accent colours are RGB triplets so seasonal themes can recolour the whole UI */
+  --hud-rgb: 34 211 238;
+  --hud-2-rgb: 56 189 248;
+  --hud-light-rgb: 103 232 249;
+  --hud-warm-rgb: 251 191 36;
+  --hud: rgb(var(--hud-rgb));
+  --hud-2: rgb(var(--hud-2-rgb));
+  --hud-light: rgb(var(--hud-light-rgb));
+  --hud-warm: rgb(var(--hud-warm-rgb));
 }
+
+/* Seasonal themes (data-season is set on <html> by SeasonalProvider) */
+html[data-season="winter"] { --hud-rgb: 125 211 252; --hud-2-rgb: 165 180 252; --hud-light-rgb: 224 242 254; --hud-warm-rgb: 226 232 240; }
+html[data-season="new-year"] { --hud-rgb: 167 139 250; --hud-2-rgb: 129 140 248; --hud-light-rgb: 221 214 254; --hud-warm-rgb: 251 191 36; }
+html[data-season="avurudu"] { --hud-rgb: 251 146 60; --hud-2-rgb: 244 114 94; --hud-light-rgb: 253 224 128; --hud-warm-rgb: 250 204 21; }
+html[data-season="vesak"] { --hud-rgb: 250 204 21; --hud-2-rgb: 253 186 116; --hud-light-rgb: 254 249 195; --hud-warm-rgb: 253 224 71; }
+html[data-season="deepavali"] { --hud-rgb: 232 121 249; --hud-2-rgb: 244 114 182; --hud-light-rgb: 250 207 253; --hud-warm-rgb: 251 146 60; }
+html[data-season="eid"] { --hud-rgb: 52 211 153; --hud-2-rgb: 45 212 191; --hud-light-rgb: 167 243 208; --hud-warm-rgb: 226 232 240; }
+html[data-season="independence"] { --hud-rgb: 248 113 113; --hud-2-rgb: 251 191 36; --hud-light-rgb: 254 202 202; --hud-warm-rgb: 52 211 153; }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-hud: var(--hud);
   --color-hud-2: var(--hud-2);
+  --color-hud-light: var(--hud-light);
   --color-hud-warm: var(--hud-warm);
   --font-sans: var(--font-display);
   --font-heading: var(--font-orbitron);
@@ -31,15 +47,15 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.35);
+  background: rgb(var(--hud-rgb) / 0.35);
   color: #fff;
 }
 
 /* Background grid */
 .hud-grid {
   background-image:
-    linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(var(--hud-rgb) / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--hud-rgb) / 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
@@ -62,15 +78,15 @@ body {
 
 @utility glow-text {
   text-shadow:
-    0 0 8px rgba(34, 211, 238, 0.7),
-    0 0 28px rgba(34, 211, 238, 0.35);
+    0 0 8px rgb(var(--hud-rgb) / 0.7),
+    0 0 28px rgb(var(--hud-rgb) / 0.35);
 }
 
 .glow-box {
   box-shadow:
-    0 0 0 1px rgba(34, 211, 238, 0.25),
-    0 0 24px rgba(34, 211, 238, 0.12),
-    inset 0 0 24px rgba(34, 211, 238, 0.06);
+    0 0 0 1px rgb(var(--hud-rgb) / 0.25),
+    0 0 24px rgb(var(--hud-rgb) / 0.12),
+    inset 0 0 24px rgb(var(--hud-rgb) / 0.06);
 }
 
 /*
@@ -104,7 +120,7 @@ body {
 /* Panel with cut corners and corner brackets */
 .hud-panel {
   --cut: 16px;
-  --edge: rgba(34, 211, 238, 0.22);
+  --edge: rgb(var(--hud-rgb) / 0.22);
   --fill-a: rgba(8, 30, 45, 0.82);
   --fill-b: rgba(2, 10, 18, 0.72);
   position: relative;
@@ -123,7 +139,7 @@ body {
 }
 .hud-panel:hover,
 .hud-panel:focus-within {
-  --edge: rgba(34, 211, 238, 0.6);
+  --edge: rgb(var(--hud-rgb) / 0.6);
   --fill-a: rgba(10, 40, 60, 0.9);
   --fill-b: rgba(2, 12, 22, 0.8);
 }
@@ -165,7 +181,7 @@ body {
     outline-offset: -5px;
   }
   .hud-btn-outline {
-    --edge: rgba(34, 211, 238, 0.6);
+    --edge: rgb(var(--hud-rgb) / 0.6);
     --fill-a: transparent;
     color: var(--hud);
     border: 1px solid var(--edge);
@@ -181,7 +197,7 @@ body {
   .hud-btn-outline:hover,
   .hud-btn-outline:focus-visible {
     --edge: var(--hud);
-    --fill-a: rgba(34, 211, 238, 0.12);
+    --fill-a: rgb(var(--hud-rgb) / 0.12);
     color: #fff;
   }
 }
@@ -368,4 +384,45 @@ body {
   .bar-fill {
     transform: scaleX(1);
   }
+}
+
+
+/* ── Seasonal backdrop: drifting dust + corner artwork (see SeasonBackdrop) ── */
+@keyframes season-dust-rise {
+  0% { background-position: 0 520px, 40px 420px, 130px 620px; }
+  100% { background-position: 0 0, 40px 60px, 130px 270px; }
+}
+@keyframes season-dust-fall {
+  0% { background-position: 0 0, 40px 60px, 130px 270px; }
+  100% { background-position: 0 520px, 40px 420px, 130px 620px; }
+}
+.season-dust {
+  background-image:
+    radial-gradient(2px 2px at 24px 36px, rgb(var(--hud-light-rgb) / 0.4) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 96px 120px, rgb(var(--hud-rgb) / 0.32) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 180px 72px, rgb(var(--hud-light-rgb) / 0.3) 50%, transparent 100%);
+  background-size: 240px 260px, 180px 180px, 320px 350px;
+  animation: season-dust-rise 30s linear infinite;
+}
+html[data-season="winter"] .season-dust { animation-name: season-dust-fall; }
+.season-corners {
+  background-repeat: no-repeat;
+  background-position: top right, top left, bottom left, bottom right;
+  background-size: min(340px, 48vw) auto, min(300px, 44vw) auto, min(320px, 46vw) auto, min(280px, 42vw) auto;
+  opacity: 0.38;
+  mix-blend-mode: screen;
+}
+/* Soft accent-coloured frame while a festival theme is active */
+html[data-season] .scanlines::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 59;
+  box-shadow: inset 0 0 120px rgb(var(--hud-rgb) / 0.1);
+}
+/* .hud-panel sets position: relative; the toast must stay fixed */
+.season-toast { position: fixed; }
+@media (prefers-reduced-motion: reduce) {
+  .season-dust { animation: none; }
 }

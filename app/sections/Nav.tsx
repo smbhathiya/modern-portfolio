@@ -2,16 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { profile } from "../data";
+import { useSeasonal } from "../components/Seasonal";
+import { SEASON_LABEL } from "../season";
 
 const links = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "services", label: "Services" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Log" },
   { id: "contact", label: "Contact" },
 ];
 
 export default function Nav() {
+  const { season, snowEnabled } = useSeasonal();
+  const seasonLabel = season && snowEnabled ? SEASON_LABEL[season] : null;
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const [time, setTime] = useState("--:--:--");
@@ -63,7 +68,7 @@ export default function Nav() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <a href="#top" className="group flex items-center gap-3">
           <span className="relative grid h-8 w-8 place-items-center rounded-full border border-hud/60">
-            <span className="pulse-core h-2.5 w-2.5 rounded-full bg-hud shadow-[0_0_12px_#22d3ee]" />
+            <span className="pulse-core h-2.5 w-2.5 rounded-full bg-hud shadow-[0_0_12px_var(--hud)]" />
           </span>
           <span className="font-heading text-sm font-bold tracking-[0.3em] text-hud glow-text">
             {profile.handle}
@@ -71,7 +76,7 @@ export default function Nav() {
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
-          {links.map((l, i) => (
+          {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
@@ -79,18 +84,21 @@ export default function Nav() {
                   active === l.id ? "text-hud" : "text-foreground/60 hover:text-hud"
                 }`}
               >
-                <span className="text-hud/50">0{i + 1}.</span> {l.label}
+                {l.label}
                 {active === l.id && (
-                  <span className="absolute inset-x-3 -bottom-0.5 h-px bg-hud shadow-[0_0_8px_#22d3ee]" />
+                  <span className="absolute inset-x-3 -bottom-0.5 h-px bg-hud shadow-[0_0_8px_var(--hud)]" />
                 )}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 font-mono text-xs text-hud/70 lg:flex">
+        <div className="hidden items-center gap-2 font-mono text-xs text-hud/70 xl:flex">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-          <span suppressHydrationWarning>SYS {time}</span>
+          <span suppressHydrationWarning>
+            {seasonLabel ? `${seasonLabel} · ` : "SYS "}
+            {time}
+          </span>
         </div>
 
         <button
@@ -98,7 +106,7 @@ export default function Nav() {
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="grid h-10 w-10 place-items-center border border-hud/40 text-hud transition-colors hover:border-hud hover:bg-hud/10 md:hidden"
+          className="grid h-11 w-11 place-items-center border border-hud/40 text-hud transition-colors hover:border-hud hover:bg-hud/10 md:hidden"
         >
           <span className="font-mono text-lg">{open ? "×" : "≡"}</span>
         </button>
@@ -106,14 +114,14 @@ export default function Nav() {
 
       {open && (
         <ul className="border-t border-hud/20 px-5 py-4 md:hidden">
-          {links.map((l, i) => (
+          {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
                 onClick={() => setOpen(false)}
                 className="block py-3 font-mono text-sm uppercase tracking-widest text-foreground/80 hover:text-hud"
               >
-                <span className="text-hud/50">0{i + 1}.</span> {l.label}
+                {l.label}
               </a>
             </li>
           ))}
