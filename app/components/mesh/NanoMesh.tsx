@@ -6,7 +6,7 @@ import { buildLattice } from "./lattice";
 import { CAMERA, FRAGMENT, LIFT, RIPPLES, TILT, VERTEX, YAW } from "./shaders";
 
 const UNIFORMS = [
-  "uTime", "uAspect", "uAssemble", "uMorph", "uPixel", "uRing", "uRipple",
+  "uTime", "uAspect", "uAssemble", "uMorph", "uPixel", "uRing", "uRipple", "uPush",
   "uMode", "uLight", "uA", "uB", "uC", "uQuiet", "uQuietOn", "uPointer", "uReach",
 ] as const;
 type Uniforms = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
@@ -122,6 +122,7 @@ export default function NanoMesh({ shape = "sheet" }: { shape?: "sheet" | "ring"
 
     /* Ripples: a small ring buffer of x, y, age, strength */
     const ripples = new Float32Array(RIPPLES * 4);
+    const pushes = new Float32Array(RIPPLES * 2);
     let nextRipple = 0;
     let lastDrop = { x: 0, y: 0, at: 0 };
 
@@ -140,10 +141,15 @@ export default function NanoMesh({ shape = "sheet" }: { shape?: "sheet" | "ring"
       const sy = Math.sin(-YAW);
       return { x: cy * x - sy * y, y: sy * x + cy * y };
     };
-    const drop = (px: number, py: number, strength: number) => {
+    const drop = (px: number, py: number, strength: number, from?: { x: number; y: number }) => {
       const p = toSheet(px, py);
       if (!p) return;
       ripples.set([p.x, p.y, 0, strength], nextRipple * 4);
+      const start = from && toSheet(from.x, from.y);
+      const dx = start ? p.x - start.x : 0;
+      const dy = start ? p.y - start.y : 0;
+      const reach = Math.min(0.2, Math.hypot(dx, dy) * 0.9) / (Math.hypot(dx, dy) || 1);
+      pushes.set([dx * reach, dy * reach], nextRipple * 2);
       nextRipple = (nextRipple + 1) % RIPPLES;
     };
 
@@ -182,6 +188,7 @@ export default function NanoMesh({ shape = "sheet" }: { shape?: "sheet" | "ring"
       gl.uniform3f(u.uPointer, pointer.x * dpr, (height - pointer.y) * dpr, pointer.strength);
       gl.uniform1f(u.uReach, (small ? 150 : 230) * dpr);
       gl.uniform4fv(u.uRipple, ripples);
+      gl.uniform2fv(u.uPush, pushes);
 
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1i(u.uMode, 0);
@@ -238,8 +245,10 @@ export default function NanoMesh({ shape = "sheet" }: { shape?: "sheet" | "ring"
       const now = performance.now();
       const moved = Math.hypot(e.clientX - lastDrop.x, e.clientY - lastDrop.y);
       if (moved < 34 || now - lastDrop.at < 70) return;
+      // After a pause the pointer may have jumped, so only a continuous move drags the net.
+      const from = now - lastDrop.at < 250 ? { x: lastDrop.x, y: lastDrop.y } : undefined;
       lastDrop = { x: e.clientX, y: e.clientY, at: now };
-      drop(e.clientX, e.clientY, Math.min(0.075, 0.03 + moved * 0.0004));
+      drop(e.clientX, e.clientY, Math.min(0.075, 0.03 + moved * 0.0004), from);
     };
     const onDown = (e: PointerEvent) => {
       if (still) return;

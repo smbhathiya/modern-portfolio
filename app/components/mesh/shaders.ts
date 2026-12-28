@@ -14,6 +14,7 @@ layout(location = 0) in vec3 aVertex;
 uniform float uTime, uAspect, uAssemble, uMorph, uPixel;
 uniform vec4 uRing;              // centre x, centre y, radius, unused
 uniform vec4 uRipple[${RIPPLES}]; // x, y, age (s), strength
+uniform vec2 uPush[${RIPPLES}];   // direction the pointer was dragging
 
 out vec3 vNormal;
 out vec3 vView;
@@ -41,6 +42,30 @@ float height(vec2 p) {
   return h;
 }
 
+// Drags nodes along with the pointer, like stirring a liquid, then lets them settle.
+vec2 stir(vec2 p) {
+  vec2 moved = vec2(0.0);
+  for (int i = 0; i < ${RIPPLES}; i++) {
+    vec4 r = uRipple[i];
+    if (r.w <= 0.0) continue;
+    vec2 d = p - r.xy;
+    float swirl = exp(-dot(d, d) * 5.0) * exp(-r.z * 1.8) * smoothstep(0.0, 0.18, r.z);
+    moved += swirl * (uPush[i] + 0.6 * vec2(-d.y, d.x) * length(uPush[i]));
+  }
+  return moved;
+}
+
+// Light carried on the front of each wave. Clicks are strong, so they flash.
+float flash(vec2 p) {
+  float sum = 0.0;
+  for (int i = 0; i < ${RIPPLES}; i++) {
+    vec4 r = uRipple[i];
+    float front = distance(p, r.xy) - r.z * 0.95;
+    sum += r.w * exp(-front * front * 60.0) * exp(-r.z * 1.1);
+  }
+  return sum;
+}
+
 vec3 tilt(vec3 v) {
   float cy = cos(${YAW.toFixed(3)}), sy = sin(${YAW.toFixed(3)});
   v.xy = vec2(cy * v.x - sy * v.y, sy * v.x + cy * v.y);
@@ -56,7 +81,7 @@ void main() {
   float h = height(p);
   const float e = 0.03;
   vec3 n = normalize(vec3(h - height(p + vec2(e, 0.0)), h - height(p + vec2(0.0, e)), e));
-  vec3 sheet = tilt(vec3(p, h)) + vec3(0.0, ${LIFT.toFixed(3)}, 0.0);
+  vec3 sheet = tilt(vec3(p + stir(p), h)) + vec3(0.0, ${LIFT.toFixed(3)}, 0.0);
   vec3 sheetN = tilt(n);
 
   // Liquid ring around the portrait
@@ -90,7 +115,7 @@ void main() {
 
   // Pulses of light travelling through the net
   float band = sin(p.x * 1.7 + p.y * 2.3 - uTime * 0.9 + 2.0 * sin(p.y * 1.1));
-  vSpark = smoothstep(0.86, 1.0, band) + 0.7 * step(0.965, rnd);
+  vSpark = smoothstep(0.86, 1.0, band) + 0.7 * step(0.965, rnd) + (1.0 - m) * 7.0 * flash(p);
 
   gl_Position = vec4(view.x * ${CAMERA.toFixed(3)} / uAspect, view.y * ${CAMERA.toFixed(3)}, 0.0, -view.z);
   gl_PointSize = uPixel * (1.6 + 2.6 * vSpark) * ${CAMERA.toFixed(3)} / max(0.6, -view.z);
@@ -125,7 +150,9 @@ void main() {
     float rim = pow(1.0 - abs(dot(n, v)), 3.0);
     float spec = pow(max(dot(reflect(-normalize(vec3(0.5, 0.8, 0.45)), n), v), 0.0), 14.0);
     glow = 0.05 + 0.3 * rim;
-    tint = mix(tint, uC, spec * 0.8);
+    // Thin-film colour: the membrane shifts hue with the viewing angle, like a soap bubble.
+    vec3 film = 0.5 + 0.5 * cos(6.2832 * (vec3(0.0, 0.33, 0.62) + 1.4 * abs(dot(n, v)) + vHeight));
+    tint = mix(mix(tint, tint * (0.5 + 1.1 * film), 0.7), uC, spec * 0.8);
     glow += spec * 0.16;
   } else if (uMode == 1) {
     glow = 0.27 + 0.6 * vSpark + 0.35 * smoothstep(0.1, 0.5, vHeight);

@@ -1,4 +1,4 @@
-import HoverLight from "./components/HoverLight";
+import LiquidEffects from "./components/LiquidEffects";
 import NanoMesh from "./components/mesh/NanoMesh";
 import About from "./sections/About";
 import Contact from "./sections/Contact";
@@ -128,7 +128,7 @@ export default function Home() {
         }}
       />
       <NanoMesh />
-      <HoverLight />
+      <LiquidEffects />
       <Nav />
       <main className="relative flex-1 overflow-x-clip">
         <Hero />

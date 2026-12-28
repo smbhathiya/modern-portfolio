@@ -6,7 +6,10 @@ export default function Hero() {
     <section id="top" className="relative flex min-h-svh items-end">
       <div className="mx-auto w-full max-w-[76rem] px-5 pb-28 pt-28 sm:px-8 sm:pb-20">
         <div data-mesh-quiet className="w-full max-w-[44rem]">
-          <h1 className="font-heading text-[clamp(2.6rem,12.4vw,6.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-white">
+          <h1
+            data-ripple
+            className="condense w-fit pb-[0.12em] font-heading text-[clamp(2.6rem,12.4vw,6.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-white"
+          >
             {first}
             <br />
             {rest.join(" ")}

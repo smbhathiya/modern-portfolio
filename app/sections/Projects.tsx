@@ -48,7 +48,7 @@ function Features({ project: p }: { project: Project }) {
 function Shot({ project: p, sizes }: { project: Project; sizes: string }) {
   if (!p.image) return null;
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-[2.5rem_0.75rem_2.5rem_0.75rem] border border-hud-light/15">
+    <div data-ripple className="relative aspect-[16/10] overflow-hidden rounded-[2.5rem_0.75rem_2.5rem_0.75rem] border border-hud-light/15">
       <Image
         src={p.image}
         alt={`${p.title} screenshot`}

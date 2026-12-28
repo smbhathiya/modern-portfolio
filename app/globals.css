@@ -98,6 +98,39 @@ body {
       inset 0 0 14px rgb(255 255 255 / 0.07),
       0 10px 30px -12px rgb(0 0 0 / 0.6);
   }
+  /* Iridescent rim, like oil on water. It turns with the pointer (--turn). */
+  .liquid,
+  .glass {
+    position: relative;
+  }
+  .liquid::before,
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--turn, 120deg),
+      rgb(var(--hud-rgb) / 0.95),
+      rgb(255 255 255 / 0.15) 14%,
+      rgb(var(--hud-2-rgb) / 0.95) 32%,
+      rgb(255 150 220 / 0.75) 44%,
+      rgb(255 255 255 / 0.12) 58%,
+      rgb(var(--hud-light-rgb) / 0.9) 74%,
+      rgb(var(--hud-2-rgb) / 0.35) 86%,
+      rgb(var(--hud-rgb) / 0.95)
+    );
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0.6;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .btn.liquid:hover::before,
+  .glass:hover::before {
+    opacity: 1;
+  }
   .liquid {
     backdrop-filter: blur(5px) saturate(1.7) brightness(1.08);
   }
@@ -274,6 +307,34 @@ body {
   .section {
     padding: 7.5rem 2rem;
   }
+}
+
+/* The name condenses out of droplets once, on load */
+@property --melt {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes condense {
+  from {
+    --melt: 26px;
+    letter-spacing: 0.02em;
+  }
+  to {
+    --melt: 0.5px;
+    letter-spacing: -0.045em;
+  }
+}
+@keyframes condense-filter {
+  from,
+  to {
+    filter: blur(var(--melt)) url("#liquid-goo");
+  }
+}
+.condense {
+  animation:
+    condense 1.5s cubic-bezier(0.2, 0.75, 0.25, 1),
+    condense-filter 1.5s linear;
 }
 
 /* Skill cells: a hexagon edge (the button) around a darker hexagon (::before) */
