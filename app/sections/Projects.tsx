@@ -8,7 +8,6 @@ export default function Projects() {
     <section id="projects" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
       <Reveal>
         <SectionHeading
-          index="04"
           title="Projects"
           subtitle="Mission archive - selected work I've designed and built."
         />

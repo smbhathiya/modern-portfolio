@@ -7,7 +7,6 @@ export default function Experience() {
     <section id="experience" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
       <Reveal>
         <SectionHeading
-          index="05"
           title="Mission Log"
           subtitle="Experience and education, most recent first."
         />

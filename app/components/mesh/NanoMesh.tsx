@@ -177,7 +177,7 @@ export default function NanoMesh() {
         );
       }
       morph += (ringTarget - morph) * ease;
-      const lightTarget = Math.max(1 - 0.72 * leaving, 0.85 * ringTarget);
+      const lightTarget = Math.max(1 - 0.8 * leaving, 0.85 * ringTarget);
       light += (lightTarget - light) * ease;
 
       if (quietEl) {

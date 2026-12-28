@@ -32,7 +32,6 @@ export default function Contact() {
     <section id="contact" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
       <Reveal>
         <SectionHeading
-          index="06"
           title="Contact"
           subtitle="Open a secure channel - let's build something together."
         />

@@ -1,102 +1,55 @@
 import Image from "next/image";
-import Reveal from "../components/Reveal";
 import { principles, profile } from "../data";
 import SectionHeading from "./SectionHeading";
 
 export default function About() {
-  const initials = profile.name
-    .split(" ")
-    .map((p) => p[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
   return (
-    <section id="about" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
-      <Reveal>
-        <SectionHeading index="01" title="About" subtitle="Subject profile - who I am and what drives me." />
-      </Reveal>
+    <section id="about" className="section">
+      <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        {/* The mesh flows into a ring around this portrait (see NanoMesh) */}
+        <div data-mesh-ring className="relative mx-auto aspect-[4/5] w-full max-w-[17rem] sm:max-w-[21rem]">
+          <Image
+            src={profile.cutout}
+            alt={`${profile.name}, ${profile.role}`}
+            fill
+            sizes="(min-width: 640px) 336px, 272px"
+            className="object-cover object-top [mask-image:linear-gradient(#000_72%,transparent_98%)]"
+          />
+        </div>
 
-      <div className="grid gap-8 lg:grid-cols-[320px_1fr]">
-        <Reveal className="hud-panel p-6">
-          <div className="relative mx-auto grid aspect-[3/4] w-full max-w-[260px] place-items-center overflow-hidden border border-hud/30 bg-hud/5">
-            {profile.cutout || profile.photo ? (
-              <>
-                <Image
-                  src={profile.cutout ?? profile.photo}
-                  alt={`${profile.name}, ${profile.role}`}
-                  fill
-                  sizes="260px"
-                  className="object-cover object-top contrast-110"
-                />
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-hud/10 to-transparent mix-blend-normal" />
-              </>
-            ) : (
-              <span className="font-heading text-7xl font-black text-hud/80 glow-text">
-                {initials}
-              </span>
-            )}
-            <span className="sweep-line pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-transparent via-hud/25 to-transparent" />
-            <span className="absolute left-2 top-2 font-mono text-[10px] text-hud/70">SCAN.ID</span>
-            <span className="absolute bottom-2 right-2 font-mono text-[10px] text-emerald-400">MATCH ✓</span>
-          </div>
-          <dl className="mt-6 space-y-2 font-mono text-xs">
-            <div className="flex justify-between border-b border-hud/10 pb-2">
-              <dt className="text-foreground/50">NAME</dt>
-              <dd className="text-hud">{profile.name}</dd>
-            </div>
-            <div className="flex justify-between border-b border-hud/10 pb-2">
-              <dt className="text-foreground/50">ROLE</dt>
-              <dd className="text-hud">{profile.role}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-foreground/50">BASE</dt>
-              <dd className="text-hud">{profile.location}</dd>
-            </div>
-          </dl>
-        </Reveal>
-
-        <Reveal className="flex flex-col justify-between gap-8" delay={150}>
-          <div className="space-y-5 text-lg leading-relaxed text-foreground/75">
+        <div>
+          <SectionHeading title="About" />
+          <div className="-mt-4 max-w-[38rem] space-y-5 text-lg leading-relaxed text-foreground/85 sm:-mt-6">
             {profile.about.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
-
-          <div className="grid gap-4 sm:grid-cols-3">
+          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
             {profile.stats.map((s) => (
-              <div key={s.label} className="hud-panel p-5">
-                <p className="font-heading text-4xl font-black text-hud glow-text">{s.value}</p>
-                <p className="mt-2 font-mono text-xs uppercase tracking-widest text-foreground/55">
-                  {s.label}
-                </p>
+              <div key={s.label} className="flex items-baseline gap-2.5">
+                <dt className="order-2 text-foreground/75">{s.label.toLowerCase()}</dt>
+                <dd className="font-heading text-2xl font-medium text-hud">{s.value}</dd>
               </div>
             ))}
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-3">
-            {principles.map((p, i) => (
-              <div key={p.title} className="border-l border-hud/30 pl-4">
-                <p className="font-mono text-xs tracking-widest text-hud-warm">
-                  PRINCIPLE 0{i + 1}
-                </p>
-                <p className="mt-1 font-heading text-sm font-bold uppercase tracking-wide text-white">
-                  {p.title}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/60">{p.description}</p>
-              </div>
-            ))}
-          </div>
-
+          </dl>
           {profile.resumeUrl && (
-            <a
-              href={profile.resumeUrl}
-              className="hud-btn hud-btn-outline w-fit px-6 py-3 font-heading text-xs font-bold uppercase tracking-widest"
-            >
-              ⤓ Download résumé
+            <a href={profile.resumeUrl} className="btn btn-line mt-8">
+              Download résumé
             </a>
           )}
-        </Reveal>
+        </div>
+      </div>
+
+      <div className="mt-20 sm:mt-28">
+        <h3 className="font-heading text-xl font-medium tracking-tight text-white">How I work</h3>
+        <ul className="mt-6 grid gap-x-12 gap-y-8 md:grid-cols-3">
+          {principles.map((p) => (
+            <li key={p.title}>
+              <p className="text-lg font-semibold text-white">{p.title}</p>
+              <p className="mt-2 leading-relaxed text-foreground/80">{p.description}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

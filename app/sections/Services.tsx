@@ -1,65 +1,57 @@
-import Reveal from "../components/Reveal";
 import { services, workProcess } from "../data";
 import SectionHeading from "./SectionHeading";
 
 export default function Services() {
   return (
-    <section id="services" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
-      <Reveal>
-        <SectionHeading
-          index="03"
-          title="Services"
-          subtitle="Mission types - what I can build and run for your business."
-        />
-      </Reveal>
+    <section id="services" className="section">
+      <SectionHeading title="Services" subtitle="What I can build and run for your business." />
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {services.map((s, i) => (
-          <Reveal key={s.index} delay={(i % 2) * 120} className="h-full">
-            <article className="hud-panel flex h-full flex-col p-6 sm:p-7">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-hud-warm">
-                SRV-{s.index}
-              </p>
-              <h3 className="mt-3 font-heading text-lg font-bold uppercase tracking-wide text-white sm:text-xl">
+      <div className="glass px-5 sm:px-10">
+        {services.map((s) => (
+          <article
+            key={s.index}
+            className="grid gap-x-12 gap-y-4 border-t border-hud-light/12 py-8 first:border-t-0 sm:py-10 lg:grid-cols-[0.8fr_1.2fr]"
+          >
+            <div>
+              <h3 className="font-heading text-xl font-medium leading-snug tracking-tight text-white sm:text-2xl">
                 {s.title}
               </h3>
-              <p className="mt-3 leading-relaxed text-foreground/65">{s.summary}</p>
-              <ul className="mt-5 flex-1 space-y-2 text-sm text-foreground/70">
+              <p className="mt-3 text-hud">{s.stack.join(", ")}</p>
+            </div>
+            <div>
+              <p className="text-lg leading-relaxed text-foreground/90">{s.summary}</p>
+              <ul className="mt-5 grid gap-x-8 gap-y-2.5 text-foreground/80 sm:grid-cols-2">
                 {s.deliverables.map((d) => (
-                  <li key={d} className="flex gap-2">
-                    <span aria-hidden="true" className="text-hud">▸</span>
-                    <span>{d}</span>
+                  <li key={d} className="flex gap-3 leading-snug">
+                    <span aria-hidden="true" className="hex mt-[0.3em] h-2.5 w-[0.55rem] shrink-0 bg-hud-2" />
+                    {d}
                   </li>
                 ))}
               </ul>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {s.stack.map((t) => (
-                  <li
-                    key={t}
-                    className="border border-hud/25 bg-hud/5 px-2.5 py-1 font-mono text-[11px] text-hud/90"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </Reveal>
+            </div>
+          </article>
         ))}
       </div>
 
-      <Reveal className="mt-10">
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {workProcess.map((p) => (
-            <li key={p.step} className="border-l border-hud/30 pl-4">
-              <p className="font-mono text-xs tracking-widest text-hud-warm">STEP {p.step}</p>
-              <p className="mt-1 font-heading text-sm font-bold uppercase tracking-wide text-white">
-                {p.title}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-foreground/60">{p.description}</p>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+      <h3 className="mt-20 font-heading text-xl font-medium tracking-tight text-white">How a project runs</h3>
+      <ol className="mt-8 grid gap-x-8 lg:grid-cols-4">
+        {workProcess.map((p) => (
+          // The connecting bond runs down on phones and across on desktop
+          <li
+            key={p.step}
+            className="relative pb-9 pl-14 before:absolute before:bottom-0 before:left-[1.15rem] before:top-10 before:w-px before:bg-hud/40 last:pb-0 last:before:hidden lg:pb-0 lg:pl-0 lg:pt-16 lg:before:bottom-auto lg:before:left-12 lg:before:right-[-1.6rem] lg:before:top-5 lg:before:h-px lg:before:w-auto"
+          >
+            <span
+              aria-hidden="true"
+              className="hex absolute left-0 top-0 grid h-[2.6rem] w-9 place-items-center bg-hud font-bold text-background"
+            >
+              {Number(p.step)}
+            </span>
+            <p className="pt-1.5 text-lg font-semibold text-white lg:pt-0">{p.title}</p>
+            <p className="mt-2 leading-relaxed text-foreground/80">{p.description}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

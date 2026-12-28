@@ -200,7 +200,7 @@ body {
   background: rgb(32 46 110);
 }
 .cell[data-state="off"] {
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 /* ── Seasonal backdrop: drifting dust + corner artwork (see SeasonBackdrop) ── */
@@ -240,4 +240,3 @@ html[data-season="winter"] .season-dust { animation-name: season-dust-fall; }
     scroll-behavior: auto;
   }
 }
-
