@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { BrandIcon } from "./Icon";
 
 type Group = { title: string; skills: { name: string }[] };
 type Line = { x1: number; y1: number; x2: number; y2: number };
@@ -92,9 +93,10 @@ export default function SkillLattice({ groups, stacks }: { groups: Group[]; stac
                               setPinned(unpin ? null : select(s.name));
                               setPreview(null);
                             }}
-                            className="cell hex w-full cursor-pointer text-[0.82rem] font-semibold sm:text-[0.9rem]"
+                            className="cell hex w-full cursor-pointer text-[0.78rem] font-semibold sm:text-[0.86rem]"
                           >
-                            {s.name}
+                            <BrandIcon name={s.name} className="h-7 w-7 sm:h-8 sm:w-8" />
+                            <span>{s.name}</span>
                           </button>
                         </li>
                       );

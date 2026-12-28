@@ -1,5 +1,6 @@
 import Image from "next/image";
 import HexArt from "../components/HexArt";
+import { BrandIcon, Icon } from "../components/Icon";
 import { projects, type Project } from "../data";
 import SectionHeading from "./SectionHeading";
 
@@ -14,11 +15,13 @@ function Links({ project: p }: { project: Project }) {
       {p.live && (
         <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-sm liquid btn-tint">
           {p.liveLabel ?? "Visit site"}
+          <Icon name={p.liveLabel === "Download" ? "download" : "external"} className="h-4 w-4" />
           <span className="sr-only">: {p.title}</span>
         </a>
       )}
       {p.repo && (
         <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn btn-sm liquid">
+          <BrandIcon name="GitHub" className="h-4 w-4" />
           Source code
           <span className="sr-only">: {p.title}</span>
         </a>

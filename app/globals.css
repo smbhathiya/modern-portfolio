@@ -343,8 +343,10 @@ body {
   isolation: isolate;
   aspect-ratio: 0.866;
   display: grid;
-  place-items: center;
-  padding: 0 0.6rem;
+  place-content: center;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 0 0.5rem;
   text-align: center;
   line-height: 1.15;
   background: linear-gradient(165deg, #fff, rgb(var(--hud-rgb) / 0.75) 35%, rgb(var(--hud-2-rgb) / 0.5) 70%, rgb(var(--hud-light-rgb) / 0.8));

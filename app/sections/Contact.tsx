@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { BrandIcon, Icon } from "../components/Icon";
 import { profile, socials } from "../data";
 import SectionHeading from "./SectionHeading";
 
@@ -31,18 +32,23 @@ export default function Contact() {
           <SectionHeading title="Let's build something" subtitle="Tell me what you need and I'll reply by email." />
           <ul className="-mt-4 space-y-1 text-lg">
             <li>
-              <a href={`mailto:${profile.email}`} className="inline-block py-2 font-semibold text-hud hover:text-white">
+              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-3 py-2 font-semibold text-hud hover:text-white">
+                <Icon name="mail" />
                 {profile.email}
               </a>
             </li>
             {profile.phone && (
               <li>
-                <a href={`tel:${profile.phone}`} className="inline-block py-2 text-foreground/90 hover:text-white">
+                <a href={`tel:${profile.phone}`} className="inline-flex items-center gap-3 py-2 text-foreground/90 hover:text-white">
+                  <Icon name="phone" />
                   {profile.phone}
                 </a>
               </li>
             )}
-            <li className="py-2 text-foreground/90">{profile.location}</li>
+            <li className="flex items-center gap-3 py-2 text-foreground/90">
+              <Icon name="pin" />
+              {profile.location}
+            </li>
           </ul>
           <ul className="mt-6 flex flex-wrap gap-3">
             {socials
@@ -50,7 +56,9 @@ export default function Contact() {
               .map((s) => (
                 <li key={s.label}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn btn-sm liquid">
-                    {s.label}
+                    <BrandIcon name={s.label} className="h-4 w-4" />
+                    {/* X's mark is its name, so show it once */}
+                    <span className={s.label === "X" ? "sr-only" : undefined}>{s.label}</span>
                   </a>
                 </li>
               ))}
@@ -81,6 +89,7 @@ export default function Contact() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <button type="submit" className="btn liquid btn-tint w-full sm:w-auto">
               Send message
+              <Icon name="send" />
             </button>
             <p aria-live="polite" className="flex-1 basis-52 text-foreground/80">
               {status === "sent"

@@ -1,3 +1,4 @@
+import { BrandIcon, Icon } from "../components/Icon";
 import { profile, socials } from "../data";
 
 export default function Hero() {
@@ -21,20 +22,23 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#projects" className="btn liquid btn-tint">
               View projects
+              <Icon name="arrowDown" />
             </a>
             <a href="#contact" className="btn liquid">
+              <Icon name="mail" />
               Get in touch
             </a>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-x-4 sm:gap-x-6">
+          <ul className="mt-6 flex flex-wrap gap-3">
             {socials.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.url}
                   {...(s.url.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="inline-block py-3 text-foreground/80 underline-offset-8 hover:text-white hover:underline"
+                  className="btn liquid w-[3.25rem] px-0"
                 >
-                  {s.label}
+                  {s.label === "Email" ? <Icon name="mail" /> : <BrandIcon name={s.label} />}
+                  <span className="sr-only">{s.label}</span>
                 </a>
               </li>
             ))}
