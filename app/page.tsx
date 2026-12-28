@@ -3,6 +3,7 @@ import NanoMesh from "./components/mesh/NanoMesh";
 import About from "./sections/About";
 import Contact from "./sections/Contact";
 import Experience from "./sections/Experience";
+import Faq from "./sections/Faq";
 import Footer from "./sections/Footer";
 import Hero from "./sections/Hero";
 import Nav from "./sections/Nav";
@@ -136,6 +137,7 @@ export default function Home() {
         <Services />
         <Projects />
         <Experience />
+        <Faq />
         <Contact />
       </main>
       <Footer />
