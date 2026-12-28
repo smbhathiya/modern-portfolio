@@ -8,15 +8,15 @@ export type Season =
   | "deepavali"
   | null;
 
-/** Short HUD-style label shown in the nav, footer and hero status line. */
+/** Name of the festival theme, shown on its on/off control in the footer. */
 export const SEASON_LABEL: Record<Exclude<Season, null>, string> = {
-  christmas: "XMAS MODE",
-  "new-year": "NEW YEAR MODE",
-  avurudu: "AVURUDU MODE",
-  vesak: "VESAK MODE",
-  deepavali: "DEEPAVALI MODE",
-  eid: "EID MODE",
-  independence: "INDEPENDENCE MODE",
+  christmas: "Christmas",
+  "new-year": "New Year",
+  avurudu: "Avurudu",
+  vesak: "Vesak",
+  deepavali: "Deepavali",
+  eid: "Eid",
+  independence: "Independence Day",
 };
 
 /**

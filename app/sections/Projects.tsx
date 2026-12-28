@@ -1,142 +1,143 @@
 import Image from "next/image";
-import Reveal from "../components/Reveal";
-import { projects } from "../data";
+import HexArt from "../components/HexArt";
+import { BrandIcon, Icon } from "../components/Icon";
+import { projects, type Project } from "../data";
 import SectionHeading from "./SectionHeading";
 
-export default function Projects() {
+const websites = projects.filter((p) => !p.internal && p.image);
+const apps = projects.filter((p) => !p.internal && !p.image);
+const internal = projects.filter((p) => p.internal);
+
+function Links({ project: p }: { project: Project }) {
+  if (!p.live && !p.repo) return null;
   return (
-    <section id="projects" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
-      <Reveal>
-        <SectionHeading
-          index="04"
-          title="Projects"
-          subtitle="Mission archive - selected work I've designed and built."
-        />
-      </Reveal>
+    <p className="mt-5 flex flex-wrap gap-3">
+      {p.live && (
+        <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-sm liquid btn-tint">
+          {p.liveLabel ?? "Visit site"}
+          <Icon name={p.liveLabel === "Download" ? "download" : "external"} className="h-4 w-4" />
+          <span className="sr-only">: {p.title}</span>
+        </a>
+      )}
+      {p.repo && (
+        <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn btn-sm liquid">
+          <BrandIcon name="GitHub" className="h-4 w-4" />
+          Source code
+          <span className="sr-only">: {p.title}</span>
+        </a>
+      )}
+    </p>
+  );
+}
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((p, i) => {
-          const hasLinks = Boolean(p.live || p.repo);
+function Features({ project: p }: { project: Project }) {
+  if (!p.features?.length) return null;
+  return (
+    <details className="mt-4">
+      <summary className="flex w-fit items-center gap-2.5 py-2.5 font-semibold text-foreground/90 hover:text-white">
+        <span className="toggle-mark scale-75" />
+        Features
+        <span className="sr-only"> of {p.title}</span>
+      </summary>
+      <ul className="list-disc space-y-1.5 pb-2 pl-5 leading-snug text-foreground/80 marker:text-hud-2">
+        {p.features.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+function Shot({ project: p, sizes }: { project: Project; sizes: string }) {
+  if (!p.image) return null;
+  return (
+    <div data-ripple className="relative aspect-[16/10] overflow-hidden rounded-[2.5rem_0.75rem_2.5rem_0.75rem] border border-hud-light/15">
+      <Image
+        src={p.image}
+        alt={`Screenshot of ${p.title}${p.tagline ? `, ${p.tagline}` : ""}`}
+        fill
+        sizes={sizes}
+        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+      />
+    </div>
+  );
+}
+
+const h4 = "font-heading font-medium leading-snug tracking-tight text-white";
+
+export default function Projects() {
+  const [lead, ...others] = websites;
+  return (
+    <section id="projects" className="section">
+      <SectionHeading title="Projects" subtitle="Websites, desktop apps and internal systems I've designed and built." />
+
+      {lead && (
+        <article className="lit group grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.45fr_1fr]">
+          <Shot project={lead} sizes="(min-width: 1216px) 690px, 100vw" />
+          <div>
+            <h3 className={`${h4} text-2xl sm:text-3xl`}>{lead.title}</h3>
+            {lead.tagline && <p className="mt-2 text-lg text-hud">{lead.tagline}</p>}
+            <p className="mt-4 text-lg leading-relaxed text-foreground/85">{lead.description}</p>
+            <Features project={lead} />
+            <Links project={lead} />
+          </div>
+        </article>
+      )}
+
+      <ul className="swipe-row mt-14 gap-x-8 gap-y-14 sm:mt-20 md:grid-cols-2 lg:grid-cols-6">
+        {others.map((p, i) => {
+          // Desktop rows alternate two wide and three narrow, so five projects fill 2 + 3.
+          const wide = i % 5 < 2;
           return (
-            <Reveal key={p.code} delay={(i % 2) * 120} className="h-full">
-              <article className="hud-panel group flex h-full flex-col p-6 sm:p-7">
-                {p.image && (
-                  <div className="relative mb-6 aspect-[16/9] overflow-hidden border border-hud/20 bg-hud/5">
-                    <Image
-                      src={p.image}
-                      alt={`${p.title} screenshot`}
-                      fill
-                      sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"
-                      className="object-cover object-top opacity-80 saturate-[0.85] transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100 group-hover:saturate-100"
-                    />
-                    {/* HUD tint over the screenshot */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-hud/10"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-2 top-2 border border-hud/30 bg-background/70 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-widest text-hud/80"
-                    >
-                      Feed · {p.code}
-                    </span>
-                  </div>
-                )}
-                {!p.image && !p.internal && (
-                  // Placeholder keeps public cards the same height as their neighbours.
-                  <div
-                    aria-hidden="true"
-                    className="hud-grid relative mb-6 grid aspect-[16/9] place-items-center overflow-hidden border border-dashed border-hud/25 bg-hud/5"
-                  >
-                    <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-hud/50">
-                      No visual feed
-                    </span>
-                    <span className="absolute left-2 top-2 font-mono text-[9px] uppercase tracking-widest text-hud/60">
-                      Feed · {p.code}
-                    </span>
-                  </div>
-                )}
-
-                <div className="mb-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest">
-                  <span className="text-hud-warm">{p.code}</span>
-                  {p.internal ? (
-                    <span className="flex items-center gap-1.5 text-hud-warm/80">
-                      <span className="h-1.5 w-1.5 rounded-full bg-hud-warm" />
-                      Internal
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-1.5 text-emerald-400/80">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      Deployed
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="font-heading text-xl font-bold uppercase tracking-wide text-white transition group-hover:text-hud group-hover:glow-text sm:text-2xl">
-                  {p.title}
-                </h3>
-                {p.tagline && (
-                  <p className="mt-2 font-mono text-xs uppercase tracking-widest text-hud/80">
-                    {p.tagline}
-                  </p>
-                )}
-                <p className="mt-4 leading-relaxed text-foreground/65">{p.description}</p>
-                {p.features && p.features.length > 0 && (
-                  <ul className="mt-4 space-y-1.5 text-sm text-foreground/70">
-                    {p.features.slice(0, 4).map((f) => (
-                      <li key={f} className="flex gap-2">
-                        <span aria-hidden="true" className="text-hud">▸</span>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <div className="flex-1" />
-
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {[...(p.stack ?? []), ...p.tags.filter((t) => !(p.stack ?? []).includes(t))].map((t) => (
-                    <li
-                      key={t}
-                      className="border border-hud/25 bg-hud/5 px-2.5 py-1 font-mono text-[11px] text-hud/90"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-7 flex flex-wrap gap-x-6 gap-y-0 border-t border-hud/15 pt-2 font-mono text-xs uppercase tracking-widest">
-                  {p.live && (
-                    <a
-                      href={p.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${p.liveLabel ?? "Live demo"}: ${p.title}`}
-                      className="inline-block py-3 text-hud transition-colors hover:text-white"
-                    >
-                      <span aria-hidden="true">▸</span> {p.liveLabel ?? "Live demo"}
-                    </a>
-                  )}
-                  {p.repo && (
-                    <a
-                      href={p.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Source code: ${p.title}`}
-                      className="inline-block py-3 text-foreground/55 transition-colors hover:text-hud"
-                    >
-                      <span aria-hidden="true">‹/›</span> Source
-                    </a>
-                  )}
-                  {!hasLinks && (
-                    <span className="text-foreground/40">
-                      ▣ {p.internal ? "Private system · no public link" : "Link coming soon"}
-                    </span>
-                  )}
-                </div>
+            <li key={p.code} className={wide ? "lg:col-span-3" : "lg:col-span-2"}>
+              <article className="lit group">
+                <Shot project={p} sizes={`(min-width: 1024px) ${wide ? 50 : 33}vw, (min-width: 768px) 50vw, 100vw`} />
+                <h3 className={`${h4} mt-5 text-xl`}>{p.title}</h3>
+                {p.tagline && <p className="mt-1.5 text-hud">{p.tagline}</p>}
+                <p className="mt-3 leading-relaxed text-foreground/85">{p.description}</p>
+                <Features project={p} />
+                <Links project={p} />
               </article>
-            </Reveal>
+            </li>
           );
         })}
+      </ul>
+
+      <h3 className="mt-20 font-heading text-2xl font-medium tracking-tight text-white sm:mt-28">Desktop apps</h3>
+      <p className="mt-3 max-w-2xl text-lg text-foreground/80">Open source, written in Rust, and fully offline.</p>
+      <ul className="swipe-row mt-8 items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {apps.map((p) => (
+          <li key={p.code} className="lit glass overflow-hidden">
+            <article>
+              <div className="h-44 bg-background/60">
+                <HexArt name={p.title} />
+              </div>
+              <div className="px-6 pb-6 pt-5">
+                <h4 className={`${h4} text-xl`}>{p.title}</h4>
+                <p className="mt-1.5 text-hud">{p.tagline}</p>
+                <p className="mt-3 leading-relaxed text-foreground/85">{p.description}</p>
+                <Features project={p} />
+                <Links project={p} />
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="mt-20 font-heading text-2xl font-medium tracking-tight text-white sm:mt-28">Internal systems</h3>
+      <p className="mt-3 max-w-2xl text-lg text-foreground/80">
+        Built for private use inside a business, so there is no public link.
+      </p>
+      <div className="mt-8 border-b border-hud-light/15">
+        {internal.map((p) => (
+          <details key={p.code} className="lit lit-flush border-t border-hud-light/15">
+            <summary className="flex items-center justify-between gap-6 px-2 py-5 text-lg font-semibold text-white hover:text-hud">
+              {p.title}
+              <span className="toggle-mark" />
+            </summary>
+            <p className="max-w-3xl px-2 pb-6 leading-relaxed text-foreground/85">{p.description}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

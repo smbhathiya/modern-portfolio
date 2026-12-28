@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { SEASON_LABEL, getCurrentSeason, type Season } from "../season";
+import { getCurrentSeason, type Season } from "../season";
 
 type ActiveSeason = Exclude<Season, null>;
 
@@ -196,7 +196,7 @@ function SeasonalGreeting({ season }: { season: ActiveSeason }) {
       const now = new Date();
       setYear(now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear());
       setVisible(true);
-    }, 3200); // after the boot overlay
+    }, 2600); // after the mesh has assembled
     return () => window.clearTimeout(timer);
   }, [season]);
 
@@ -214,33 +214,25 @@ function SeasonalGreeting({ season }: { season: ActiveSeason }) {
     <aside
       role="status"
       aria-label="Seasonal greeting"
-      className="hud-panel season-toast bottom-4 left-4 right-4 z-50 px-4 py-3.5 sm:right-auto sm:left-6 sm:max-w-[400px] md:bottom-6"
+      className="liquid rounded-[1.75rem] [--tint:rgb(var(--ink-rgb)/0.72)] fixed bottom-4 left-4 right-4 z-40 py-3 pl-5 pr-2 sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-[24rem] sm:py-4"
     >
-      <div className="flex items-start gap-3">
-        <div
-          aria-hidden="true"
-          className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center border border-hud/50 bg-hud/10 text-lg text-hud"
-        >
+      <div className="flex items-center gap-4">
+        <div aria-hidden="true" className="text-2xl text-hud">
           {g.glyph}
         </div>
-        <div className="min-w-0 flex-1 pr-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-hud/70">
-            {SEASON_LABEL[season]}
-          </p>
-          <p className="mt-1 font-heading text-sm font-bold uppercase tracking-wide text-white glow-text">
-            {heading}
-          </p>
-          <div className="mt-1.5 space-y-0.5 text-sm leading-snug text-foreground/70">
-            {g.lines.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
+        <div className="min-w-0 flex-1 text-sm leading-snug">
+          <p className="font-semibold text-white">{heading}</p>
+          {g.lines.map((line) => (
+            <p key={line} className="mt-0.5 text-foreground/75">
+              {line}
+            </p>
+          ))}
         </div>
         <button
           type="button"
           onClick={dismiss}
           aria-label="Dismiss greeting"
-          className="-mr-2 -mt-2 grid h-11 w-11 shrink-0 cursor-pointer place-items-center font-mono text-lg text-hud/70 transition-colors hover:text-hud"
+          className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center text-xl text-foreground/70 hover:text-white"
         >
           ×
         </button>

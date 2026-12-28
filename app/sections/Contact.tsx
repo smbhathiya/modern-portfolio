@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Reveal from "../components/Reveal";
+import { BrandIcon, Icon } from "../components/Icon";
 import { profile, socials } from "../data";
 import SectionHeading from "./SectionHeading";
 
@@ -25,99 +25,81 @@ export default function Contact() {
     setStatus("sent");
   }
 
-  const field =
-    "w-full border border-hud/25 bg-background/60 px-4 py-3 font-mono text-sm text-foreground placeholder:text-foreground/30 outline-none transition focus:border-hud focus:shadow-[0_0_14px_rgb(var(--hud-rgb) / 0.25)]";
-
   return (
-    <section id="contact" className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
-      <Reveal>
-        <SectionHeading
-          index="06"
-          title="Contact"
-          subtitle="Open a secure channel - let's build something together."
-        />
-      </Reveal>
-
-      <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <Reveal className="hud-panel flex flex-col gap-6 p-7">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-foreground/50">Direct line</p>
-            <a
-              href={`mailto:${profile.email}`}
-              className="mt-1 block break-all py-2 font-heading text-xl font-bold text-hud glow-text"
-            >
-              {profile.email}
-            </a>
-          </div>
-          {profile.phone && (
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-foreground/50">Phone</p>
-              <a
-                href={`tel:${profile.phone}`}
-                className="mt-1 inline-block py-2 text-lg text-foreground/80 transition-colors hover:text-hud"
-              >
-                {profile.phone}
+    <section id="contact" className="section">
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <SectionHeading title="Let's build something" subtitle="Tell me what you need and I'll reply by email." />
+          <ul className="-mt-4 space-y-1 text-lg">
+            <li>
+              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-3 py-2 font-semibold text-hud hover:text-white">
+                <Icon name="mail" />
+                {profile.email}
               </a>
-            </div>
-          )}
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-foreground/50">Location</p>
-            <p className="mt-2 text-lg text-foreground/80">{profile.location}</p>
-          </div>
-          <ul className="mt-auto space-y-1 font-mono text-sm">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.url}
-                  {...(s.url.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="flex min-h-11 items-center justify-between border-b border-hud/10 text-foreground/70 transition hover:text-hud"
-                >
-                  {s.label} <span>↗</span>
+            </li>
+            {profile.phone && (
+              <li>
+                <a href={`tel:${profile.phone}`} className="inline-flex items-center gap-3 py-2 text-foreground/90 hover:text-white">
+                  <Icon name="phone" />
+                  {profile.phone}
                 </a>
               </li>
-            ))}
+            )}
+            <li className="flex items-center gap-3 py-2 text-foreground/90">
+              <Icon name="pin" />
+              {profile.location}
+            </li>
           </ul>
-        </Reveal>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {socials
+              .filter((s) => s.url.startsWith("http"))
+              .map((s) => (
+                <li key={s.label}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn btn-sm liquid">
+                    <BrandIcon name={s.label} className="h-4 w-4" />
+                    {/* X's mark is its name, so show it once */}
+                    <span className={s.label === "X" ? "sr-only" : undefined}>{s.label}</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
 
-        <Reveal delay={150}>
-          <form onSubmit={onSubmit} className="hud-panel grid gap-5 p-7">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="grid gap-2">
-                <span className="font-mono text-xs uppercase tracking-widest text-hud/80">Name</span>
-                <input name="name" required className={field} placeholder="Your name" />
-              </label>
-              <label className="grid gap-2">
-                <span className="font-mono text-xs uppercase tracking-widest text-hud/80">Email</span>
-                <input name="email" type="email" required className={field} placeholder="you@domain.com" />
-              </label>
-            </div>
-            <label className="grid gap-2">
-              <span className="font-mono text-xs uppercase tracking-widest text-hud/80">Message</span>
-              <textarea
-                name="message"
-                required
-                rows={6}
-                className={`${field} resize-y`}
-                placeholder="Tell me about your project…"
-              />
+        <form onSubmit={onSubmit} className="lit glass grid gap-5 p-6 sm:p-9">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="grid gap-2 font-semibold">
+              Name
+              <input name="name" required autoComplete="name" className="field font-normal" />
             </label>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="font-mono text-xs text-foreground/45" aria-live="polite">
-                {status === "sent"
-                  ? `▸ Opening your mail app… If nothing opened, email ${profile.email}.`
-                  : status === "empty"
-                    ? "▸ Please fill in your name and message."
-                    : "▸ Awaiting input_"}
-              </p>
-              <button
-                type="submit"
-                className="hud-btn w-full bg-hud px-8 py-3 font-heading text-sm font-bold uppercase tracking-widest text-background transition-colors hover:bg-white sm:w-auto"
-              >
-                Transmit
-              </button>
-            </div>
-          </form>
-        </Reveal>
+            <label className="grid gap-2 font-semibold">
+              Email
+              <input name="email" type="email" required autoComplete="email" className="field font-normal" />
+            </label>
+          </div>
+          <label className="grid gap-2 font-semibold">
+            Message
+            <textarea
+              name="message"
+              required
+              rows={6}
+              placeholder="What are you building, and by when?"
+              className="field resize-y font-normal"
+            />
+          </label>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button type="submit" className="btn liquid btn-tint w-full sm:w-auto">
+              Send message
+              <Icon name="send" />
+            </button>
+            <p aria-live="polite" className="flex-1 basis-52 text-foreground/80">
+              {status === "sent"
+                ? `Finish sending in your email app. If it didn't open, write to ${profile.email}.`
+                : status === "empty"
+                  ? "Add your name and a message, then send again."
+                  : "Opens in your email app."}
+            </p>
+          </div>
+        </form>
       </div>
     </section>
   );
