@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { services, workProcess } from "../data";
+import { servicePageList } from "../service-pages";
 import SectionHeading from "./SectionHeading";
 
 export default function Services() {
@@ -28,6 +30,19 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
+              {servicePageList.some((p) => p.parent === s.id) && (
+                <ul className="mt-6 flex flex-wrap gap-3">
+                  {servicePageList
+                    .filter((p) => p.parent === s.id)
+                    .map((p) => (
+                      <li key={p.path}>
+                        <Link href={p.path} className="btn btn-sm liquid">
+                          {p.label}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              )}
             </div>
           </article>
         ))}

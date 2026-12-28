@@ -1,4 +1,5 @@
-import LiquidEffects from "./components/LiquidEffects";
+import type { Metadata } from "next";
+import JsonLd from "./components/JsonLd";
 import NanoMesh from "./components/mesh/NanoMesh";
 import About from "./sections/About";
 import Contact from "./sections/Contact";
@@ -11,6 +12,9 @@ import Projects from "./sections/Projects";
 import Services from "./sections/Services";
 import Skills from "./sections/Skills";
 import { faqs, profile, projects, seoDescription, services, skillGroups, socials } from "./data";
+
+// Set here, not in the layout, so other pages never inherit the home page as their canonical.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Structured data (schema.org) describing the site owner. Built from data.ts.
 const jsonLd = {
@@ -121,14 +125,8 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <NanoMesh />
-      <LiquidEffects />
       <Nav />
       <main className="relative flex-1 overflow-x-clip">
         <Hero />

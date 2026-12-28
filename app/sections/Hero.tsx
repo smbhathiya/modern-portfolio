@@ -4,7 +4,7 @@ import { profile, socials } from "../data";
 export default function Hero() {
   const [first, ...rest] = profile.name.split(" ");
   return (
-    <section id="top" className="relative flex min-h-svh items-end">
+    <section id="home" className="relative flex min-h-svh items-end">
       <div className="mx-auto w-full max-w-[76rem] px-5 pb-28 pt-28 sm:px-8 sm:pb-20">
         <div data-mesh-quiet className="w-full max-w-[44rem]">
           <h1
@@ -15,7 +15,7 @@ export default function Hero() {
             <br />
             {rest.join(" ")}
           </h1>
-          <p className="mt-6 text-xl font-semibold text-hud sm:text-2xl">{profile.role}</p>
+          <p className="mt-6 text-xl font-semibold text-hud sm:text-2xl">{profile.role} in Sri Lanka</p>
           <p className="mt-3 max-w-[34rem] text-lg leading-relaxed text-foreground/85 sm:text-xl">
             {profile.tagline}
           </p>

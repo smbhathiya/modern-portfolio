@@ -133,6 +133,7 @@ export const projects: Project[] = [
 ];
 
 export const services = servicesData.map((s) => ({
+  id: s.id,
   index: s.index,
   title: s.title,
   summary: s.shortDescription,
@@ -145,7 +146,7 @@ export const faqs = servicesFaqs;
 
 // Search-snippet friendly description (<= ~160 chars) used for <meta> and social cards.
 export const seoDescription =
-  "Software Engineer in Sri Lanka specializing in React, Next.js, TypeScript and Node.js. I build custom LMS, payroll, CRM and cloud systems for businesses.";
+  "Bhathiya Lakshan is a full stack software engineer in Sri Lanka, available for freelance web development and custom LMS, payroll and CRM systems.";
 
 export const twitterHandle = "@smbhathiya";
 
@@ -165,30 +166,6 @@ export const principles = [
     description:
       "Every technical decision maps to real operational impact: saving staff hours, reducing errors, improving clarity.",
   },
-];
-
-export const seoKeywords = [
-  "Bhathiya Lakshan",
-  "Bhathiya.dev",
-  "smbhathiya",
-  "Full Stack Software Engineer Sri Lanka",
-  "Software Engineer Sri Lanka",
-  "Next.js Developer Sri Lanka",
-  "React TypeScript Developer",
-  "Node.js Developer Sri Lanka",
-  ".NET Backend Developer",
-  "Custom Software Development Sri Lanka",
-  "LMS Development Sri Lanka",
-  "Payroll Software Developer",
-  "Custom CRM Development",
-  "PostgreSQL Developer",
-  "Vercel Cloudflare Infrastructure",
-  "Web Application Developer Colombo",
-  "Freelance Software Engineer Sri Lanka",
-  "Rust Desktop Developer",
-  "Beez Video Studio",
-  "Beez PDF Studio",
-  "PDF Decoder",
 ];
 
 export const experience = [

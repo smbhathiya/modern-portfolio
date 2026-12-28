@@ -132,6 +132,6 @@ export const servicesFaqs: FaqItem[] = [
   {
     question: "How do we get started on a project?",
     answer:
-      "Send a brief overview of your goals via the contact form or WhatsApp. I respond within 24 hours to schedule a discovery call and outline a clear timeline and proposal.",
+      "Send a brief overview of your goals via the contact form or by email. I respond within 24 hours to schedule a discovery call and outline a clear timeline and proposal.",
   },
 ];

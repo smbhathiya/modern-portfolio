@@ -12,8 +12,9 @@ const links = [
   { id: "contact", label: "Contact" },
 ];
 
-export default function Nav() {
-  const [active, setActive] = useState("top");
+/** `base` is "/" on pages other than the home page, so links lead back to its sections. */
+export default function Nav({ base = "" }: { base?: string }) {
+  const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
   const dropRef = useRef<HTMLSpanElement>(null);
@@ -67,7 +68,7 @@ export default function Nav() {
         className={`liquid mx-auto max-w-[76rem] rounded-[1.75rem] ${open ? "[--tint:rgb(var(--ink-rgb)/0.92)]" : "[--tint:rgb(var(--ink-rgb)/0.58)]"}`}
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-1.5">
-          <a href="#top" className="py-2.5 font-heading text-[0.95rem] font-medium tracking-tight text-white">
+          <a href={base || "#top"} className="py-2.5 font-heading text-[0.95rem] font-medium tracking-tight text-white">
             {profile.name.split(" ")[0]}
           </a>
 
@@ -80,7 +81,7 @@ export default function Nav() {
             {links.map((l) => (
               <li key={l.id}>
                 <a
-                  href={`#${l.id}`}
+                  href={`${base}#${l.id}`}
                   aria-current={active === l.id ? "true" : undefined}
                   className="relative block rounded-full px-4 py-2.5 text-[0.95rem] text-foreground/80 transition-colors hover:text-white aria-[current]:text-hud"
                 >
@@ -106,7 +107,7 @@ export default function Nav() {
           {links.map((l) => (
             <li key={l.id}>
               <a
-                href={`#${l.id}`}
+                href={`${base}#${l.id}`}
                 onClick={() => setOpen(false)}
                 className="block border-t border-hud-light/10 py-3.5 text-lg text-foreground/90"
               >

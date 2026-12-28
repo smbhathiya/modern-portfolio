@@ -1,4 +1,5 @@
 import { experience, profile, projects, services, skillGroups, socials } from "../data";
+import { servicePageList } from "../service-pages";
 
 // Plain-text site summary for AI assistants and LLM-based search (llmstxt.org).
 // Generated from the same data as the site, so it never goes stale.
@@ -12,7 +13,7 @@ Website: ${profile.siteUrl}
 Email: ${profile.email}
 Available for freelance projects, full-time roles and collaborations.
 
-## Sections (single page)
+## Home page sections
 
 - [About](${profile.siteUrl}/#about): background, principles and stats
 - [Skills](${profile.siteUrl}/#skills): ${skillGroups.map((g) => g.title).join(", ")}
@@ -20,6 +21,10 @@ Available for freelance projects, full-time roles and collaborations.
 - [Projects](${profile.siteUrl}/#projects): public projects and NDA-protected enterprise systems
 - [Experience](${profile.siteUrl}/#experience): work history and education
 - [Contact](${profile.siteUrl}/#contact): contact form, email and phone
+
+## Service pages
+
+${servicePageList.map((p) => `- [${p.heading}](${profile.siteUrl}${p.path}): ${p.description}`).join("\n")}
 
 ## Public projects
 

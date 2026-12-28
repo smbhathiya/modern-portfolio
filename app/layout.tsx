@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Unbounded } from "next/font/google";
 import "./globals.css";
-import { profile, seoDescription, seoKeywords, twitterHandle } from "./data";
+import { profile, seoDescription, twitterHandle } from "./data";
+import LiquidEffects from "./components/LiquidEffects";
 import { SeasonalProvider } from "./components/Seasonal";
 
 const unbounded = Unbounded({
@@ -14,7 +15,7 @@ const hanken = Hanken_Grotesk({
   subsets: ["latin"],
 });
 
-const title = `${profile.name} | ${profile.role}, Sri Lanka`;
+const title = `${profile.name} | ${profile.role} in Sri Lanka`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -23,16 +24,12 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description: seoDescription,
-  keywords: seoKeywords,
   category: "technology",
   applicationName: profile.name,
   authors: [{ name: profile.name, url: profile.siteUrl }],
   creator: profile.name,
   publisher: profile.name,
   formatDetection: { email: false, address: false, telephone: false },
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -80,6 +77,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${unbounded.variable} ${hanken.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans text-[17px]">
+        {/* Here, not per page: its SVG filters are found by id, and Next keeps visited pages in the DOM */}
+        <LiquidEffects />
         <SeasonalProvider>{children}</SeasonalProvider>
       </body>
     </html>

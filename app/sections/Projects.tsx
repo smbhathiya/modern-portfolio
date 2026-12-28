@@ -54,7 +54,7 @@ function Shot({ project: p, sizes }: { project: Project; sizes: string }) {
     <div data-ripple className="relative aspect-[16/10] overflow-hidden rounded-[2.5rem_0.75rem_2.5rem_0.75rem] border border-hud-light/15">
       <Image
         src={p.image}
-        alt={`${p.title} screenshot`}
+        alt={`Screenshot of ${p.title}${p.tagline ? `, ${p.tagline}` : ""}`}
         fill
         sizes={sizes}
         className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
