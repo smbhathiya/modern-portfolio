@@ -214,7 +214,7 @@ function SeasonalGreeting({ season }: { season: ActiveSeason }) {
     <aside
       role="status"
       aria-label="Seasonal greeting"
-      className="glass fixed bottom-4 left-4 right-4 z-40 py-3 pl-5 pr-2 sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-[24rem] sm:py-4"
+      className="liquid rounded-[1.75rem] [--tint:rgb(var(--ink-rgb)/0.72)] fixed bottom-4 left-4 right-4 z-40 py-3 pl-5 pr-2 sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-[24rem] sm:py-4"
     >
       <div className="flex items-center gap-4">
         <div aria-hidden="true" className="text-2xl text-hud">

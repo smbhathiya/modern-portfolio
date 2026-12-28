@@ -6,11 +6,11 @@ export default function Services() {
     <section id="services" className="section">
       <SectionHeading title="Services" subtitle="What I can build and run for your business." />
 
-      <div className="glass px-5 sm:px-10">
+      <div className="glass overflow-hidden">
         {services.map((s) => (
           <article
             key={s.index}
-            className="grid gap-x-12 gap-y-4 border-t border-hud-light/12 py-8 first:border-t-0 sm:py-10 lg:grid-cols-[0.8fr_1.2fr]"
+            className="lit lit-flush grid gap-x-12 gap-y-4 px-5 sm:px-10 border-t border-hud-light/12 py-8 first:border-t-0 sm:py-10 lg:grid-cols-[0.8fr_1.2fr]"
           >
             <div>
               <h3 className="font-heading text-xl font-medium leading-snug tracking-tight text-white sm:text-2xl">
@@ -39,11 +39,11 @@ export default function Services() {
           // The connecting bond runs down on phones and across on desktop
           <li
             key={p.step}
-            className="relative pb-9 pl-14 before:absolute before:bottom-0 before:left-[1.15rem] before:top-10 before:w-px before:bg-hud/40 last:pb-0 last:before:hidden lg:pb-0 lg:pl-0 lg:pt-16 lg:before:bottom-auto lg:before:left-12 lg:before:right-[-1.6rem] lg:before:top-5 lg:before:h-px lg:before:w-auto"
+            className="group relative pb-9 pl-14 before:absolute before:bottom-0 before:left-[1.15rem] before:top-10 before:w-px before:bg-hud/40 last:pb-0 last:before:hidden lg:pb-0 lg:pl-0 lg:pt-16 lg:before:bottom-auto lg:before:left-12 lg:before:right-[-1.6rem] lg:before:top-5 lg:before:h-px lg:before:w-auto"
           >
             <span
               aria-hidden="true"
-              className="hex absolute left-0 top-0 grid h-[2.6rem] w-9 place-items-center bg-hud font-bold text-background"
+              className="hex absolute left-0 top-0 grid h-[2.6rem] w-9 place-items-center bg-hud font-bold text-background transition-transform duration-300 group-hover:scale-125"
             >
               {Number(p.step)}
             </span>

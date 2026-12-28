@@ -78,54 +78,145 @@ body {
     padding: 5rem 1.25rem;
   }
 
-  /* Glass with a liquid edge: opposite corners swell, the others stay tight */
+  /*
+   * Liquid glass. `.liquid` is the real thing: it blurs and (in Chromium) bends
+   * the mesh behind it. Use it on small controls. `.glass` is for large panels:
+   * same rims and tint, but no backdrop filter, which would be recomputed over a
+   * huge moving area on every frame.
+   */
+  .liquid,
   .glass {
-    border: 1px solid rgb(var(--hud-light-rgb) / 0.13);
-    border-radius: 2.75rem 1rem 2.75rem 1rem;
-    background: linear-gradient(150deg, rgb(24 36 82 / 0.72), rgb(9 15 42 / 0.8));
-    box-shadow: inset 0 1px 0 rgb(var(--hud-light-rgb) / 0.14);
+    --rim: rgb(255 255 255 / 0.5);
+    --tint: rgb(var(--hud-light-rgb) / 0.09);
+    background:
+      linear-gradient(165deg, rgb(255 255 255 / 0.16), transparent 38%, transparent 70%, rgb(255 255 255 / 0.07)),
+      var(--tint);
+    box-shadow:
+      inset 0 1.5px 1px -0.5px var(--rim),
+      inset 1.5px 0 1px -1px var(--rim),
+      inset -1px -1.5px 1px -0.5px rgb(255 255 255 / 0.22),
+      inset 0 0 14px rgb(255 255 255 / 0.07),
+      0 10px 30px -12px rgb(0 0 0 / 0.6);
+  }
+  .liquid {
+    backdrop-filter: blur(5px) saturate(1.7) brightness(1.08);
+  }
+  html[data-refract] .liquid {
+    backdrop-filter: url("#liquid-refraction") blur(2.5px) saturate(1.7) brightness(1.08);
+  }
+  .glass {
+    --tint: rgb(13 21 58 / 0.62);
+    border-radius: 2.75rem 1.5rem 2.75rem 1.5rem;
   }
 
   .btn {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.6rem;
     min-height: 3.25rem;
     padding: 0.75rem 1.75rem;
     border-radius: 999px;
+    overflow: hidden;
+    cursor: pointer;
+    color: #fff;
     font-weight: 650;
     white-space: nowrap;
+    transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .btn:hover {
+    scale: 1.035;
+  }
+  .btn:active {
+    scale: 0.965;
   }
   .btn:focus-visible {
     border-radius: 999px;
   }
-  /* The fill flows from cyan to violet under the pointer */
-  .btn-fill {
-    color: rgb(var(--ink-rgb));
-    background: linear-gradient(100deg, var(--hud-light), var(--hud) 45%, var(--hud-2)) 0 0 / 220% 100%;
-    transition: background-position 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Light inside the glass, under the pointer */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(6rem circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.38), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
   }
-  .btn-fill:hover {
-    background-position: 45% 0;
+  .btn:hover::after {
+    opacity: 1;
   }
-  .btn-line {
-    border: 1px solid rgb(var(--hud-light-rgb) / 0.35);
-    background: rgb(var(--ink-rgb) / 0.55);
-    transition: border-color 0.2s, background-color 0.2s;
+  .btn-tint {
+    --rim: rgb(255 255 255 / 0.85);
+    --tint: linear-gradient(100deg, rgb(var(--hud-rgb) / 0.42), rgb(var(--hud-2-rgb) / 0.5));
   }
-  .btn-line:hover {
-    border-color: var(--hud);
-    background: rgb(var(--hud-rgb) / 0.12);
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    font-size: 0.95rem;
   }
 
-  .link {
-    color: var(--hud);
-    text-decoration: underline;
-    text-decoration-color: rgb(var(--hud-rgb) / 0.4);
-    text-underline-offset: 0.3em;
+  /* Form fields: the same glass, pressed in */
+  .field {
+    width: 100%;
+    padding: 0.85rem 1.15rem;
+    border-radius: 1.25rem;
+    color: #fff;
+    background: rgb(4 8 26 / 0.55);
+    box-shadow:
+      inset 0 2px 5px rgb(0 0 0 / 0.55),
+      inset 0 0 0 1px rgb(var(--hud-light-rgb) / 0.28),
+      0 1px 0 rgb(255 255 255 / 0.14);
+    transition: box-shadow 0.2s;
   }
-  .link:hover {
-    text-decoration-color: currentColor;
+  .field::placeholder {
+    color: rgb(var(--hud-light-rgb) / 0.6);
+  }
+  .field:focus {
+    outline: none;
+    box-shadow:
+      inset 0 2px 5px rgb(0 0 0 / 0.55),
+      inset 0 0 0 2px var(--hud),
+      0 0 1.5rem rgb(var(--hud-rgb) / 0.25);
+  }
+
+  /* Hover light shared by every card and row. ::after bleeds past unboxed blocks. */
+  .lit {
+    --bleed: 1.25rem;
+    position: relative;
+    isolation: isolate;
+  }
+  .lit::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--bleed) * -1);
+    z-index: -1;
+    border: 1px solid rgb(var(--hud-rgb) / 0.4);
+    border-radius: 2.5rem 1rem 2.5rem 1rem;
+    background: radial-gradient(
+      22rem circle at calc(var(--mx, 50%) + var(--bleed)) calc(var(--my, 50%) + var(--bleed)),
+      rgb(var(--hud-rgb) / 0.24),
+      rgb(var(--hud-2-rgb) / 0.1) 55%,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .lit.glass::after,
+  .lit-flush::after {
+    border-radius: inherit;
+  }
+  .lit.glass,
+  .lit-flush {
+    --bleed: 0px;
+  }
+  @media (hover: hover) {
+    .lit:hover::after {
+      opacity: 1;
+    }
   }
 
   /* Plus that turns into a minus, for <details> */
@@ -174,7 +265,7 @@ body {
   padding: 0 0.6rem;
   text-align: center;
   line-height: 1.15;
-  background: linear-gradient(160deg, rgb(var(--hud-rgb) / 0.75), rgb(var(--hud-2-rgb) / 0.6));
+  background: linear-gradient(165deg, #fff, rgb(var(--hud-rgb) / 0.75) 35%, rgb(var(--hud-2-rgb) / 0.5) 70%, rgb(var(--hud-light-rgb) / 0.8));
   transition: opacity 0.25s;
 }
 .cell::before {
@@ -183,7 +274,7 @@ body {
   inset: 1.5px;
   z-index: -1;
   clip-path: inherit;
-  background: rgb(13 21 54);
+  background: linear-gradient(165deg, rgb(58 78 150), rgb(20 31 78) 42%, rgb(12 19 50) 75%, rgb(28 40 96));
   transition: background-color 0.25s;
 }
 .cell[data-state="on"]::before,
@@ -197,7 +288,7 @@ body {
   outline: none;
 }
 .cell[data-state="linked"]::before {
-  background: rgb(32 46 110);
+  background: linear-gradient(165deg, rgb(var(--hud-rgb) / 0.55), rgb(var(--hud-2-rgb) / 0.45)), rgb(20 31 78);
 }
 .cell[data-state="off"] {
   opacity: 0.6;

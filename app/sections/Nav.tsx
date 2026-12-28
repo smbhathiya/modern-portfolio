@@ -64,7 +64,7 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav
         aria-label="Main"
-        className="mx-auto max-w-[76rem] rounded-[1.75rem] border border-hud-light/12 bg-background/75 backdrop-blur-xl"
+        className="mx-auto max-w-[76rem] liquid rounded-[1.75rem] [--tint:rgb(var(--ink-rgb)/0.58)]"
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-1.5">
           <a href="#top" className="py-2 font-heading text-[0.95rem] font-medium tracking-tight text-white">
@@ -75,7 +75,7 @@ export default function Nav() {
             <span
               ref={dropRef}
               aria-hidden="true"
-              className="absolute left-0 top-0 h-full rounded-full bg-hud/15 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.3,1.3,0.4,1)]"
+              className="absolute left-0 top-0 h-full rounded-full bg-hud/20 opacity-0 shadow-[inset_0_1.5px_1px_-0.5px_rgb(255_255_255/0.55),inset_0_-1px_1px_rgb(255_255_255/0.2)] transition-all duration-500 ease-[cubic-bezier(0.3,1.3,0.4,1)]"
             />
             {links.map((l) => (
               <li key={l.id}>

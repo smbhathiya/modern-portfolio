@@ -1,4 +1,5 @@
 import Image from "next/image";
+import NanoMesh from "../components/mesh/NanoMesh";
 import { principles, profile } from "../data";
 import SectionHeading from "./SectionHeading";
 
@@ -6,8 +7,10 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        {/* The mesh flows into a ring around this portrait (see NanoMesh) */}
-        <div data-mesh-ring className="relative mx-auto aspect-[4/5] w-full max-w-[17rem] sm:max-w-[21rem]">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[17rem] sm:max-w-[21rem]">
+          <div className="absolute inset-x-[-22%] inset-y-[-12%] -z-10 mix-blend-screen">
+            <NanoMesh shape="ring" />
+          </div>
           <Image
             src={profile.cutout}
             alt={`${profile.name}, ${profile.role}`}
@@ -33,7 +36,7 @@ export default function About() {
             ))}
           </dl>
           {profile.resumeUrl && (
-            <a href={profile.resumeUrl} className="btn btn-line mt-8">
+            <a href={profile.resumeUrl} className="btn liquid mt-8">
               Download résumé
             </a>
           )}
@@ -44,7 +47,7 @@ export default function About() {
         <h3 className="font-heading text-xl font-medium tracking-tight text-white">How I work</h3>
         <ul className="mt-6 grid gap-x-12 gap-y-8 md:grid-cols-3">
           {principles.map((p) => (
-            <li key={p.title}>
+            <li key={p.title} className="lit">
               <p className="text-lg font-semibold text-white">{p.title}</p>
               <p className="mt-2 leading-relaxed text-foreground/80">{p.description}</p>
             </li>

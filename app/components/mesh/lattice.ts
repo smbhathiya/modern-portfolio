@@ -1,6 +1,6 @@
 /** Half extents of the sheet in world units (the viewport is 2 units tall at z = 0). */
-export const SHEET_W = 4.2;
-export const SHEET_H = 2.8;
+export const SHEET_W = 5.2;
+export const SHEET_H = 4.0;
 
 export type Lattice = {
   /** x, y, random - per vertex */

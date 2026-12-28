@@ -1,3 +1,4 @@
+import HoverLight from "./components/HoverLight";
 import NanoMesh from "./components/mesh/NanoMesh";
 import About from "./sections/About";
 import Contact from "./sections/Contact";
@@ -126,6 +127,7 @@ export default function Home() {
         }}
       />
       <NanoMesh />
+      <HoverLight />
       <Nav />
       <main className="relative flex-1">
         <Hero />

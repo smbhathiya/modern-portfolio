@@ -3,7 +3,7 @@ import { SHEET_H, SHEET_W } from "./lattice";
 export const RIPPLES = 10;
 /** Camera distance: makes the viewport exactly 2 units tall at z = 0. */
 export const CAMERA = 2.414;
-export const TILT = 1.0;
+export const TILT = 0.86;
 export const YAW = -0.32;
 export const LIFT = -0.12;
 
@@ -11,7 +11,7 @@ export const VERTEX = `#version 300 es
 precision highp float;
 layout(location = 0) in vec3 aVertex;
 
-uniform float uTime, uAspect, uAssemble, uMorph, uSwell, uPixel, uScroll;
+uniform float uTime, uAspect, uAssemble, uMorph, uPixel;
 uniform vec4 uRing;              // centre x, centre y, radius, unused
 uniform vec4 uRipple[${RIPPLES}]; // x, y, age (s), strength
 
@@ -27,11 +27,11 @@ const float H = ${SHEET_H.toFixed(3)};
 // Slow, domain-warped swell plus the ripples visitors make.
 float height(vec2 p) {
   float t = uTime;
-  vec2 q = p + vec2(0.0, uScroll);
+  vec2 q = p;
   float h = 0.24 * sin(1.25 * q.x + 0.42 * t + 1.3 * sin(0.9 * q.y + 0.27 * t));
   h += 0.17 * sin(1.9 * q.y - 0.36 * t + 1.5 * sin(1.05 * q.x - 0.21 * t));
   h += 0.05 * sin(4.1 * q.x + 2.7 * q.y + 0.8 * t);
-  h *= uSwell;
+  h *= 1.1;
   for (int i = 0; i < ${RIPPLES}; i++) {
     vec4 r = uRipple[i];
     if (r.w <= 0.0) continue;
@@ -72,7 +72,7 @@ void main() {
   ringN.xz = lean * ringN.xz;
   ring.xy += uRing.xy;
 
-  float m = smoothstep(0.0, 1.0, clamp(uMorph * 1.5 - rnd * 0.2 - 0.3 * abs(p.x) / W, 0.0, 1.0));
+  float m = uMorph; // 0 = sheet, 1 = ring
   vec3 pos = mix(sheet, ring, m);
   vNormal = normalize(mix(sheetN, ringN, m));
 
@@ -83,7 +83,7 @@ void main() {
 
   vec3 view = pos - vec3(0.0, 0.0, ${CAMERA.toFixed(3)});
   float border = (1.0 - smoothstep(0.72, 1.0, abs(p.x) / W)) * (1.0 - smoothstep(0.7, 1.0, abs(p.y) / H));
-  float fog = smoothstep(-5.6, -1.9, view.z);
+  float fog = smoothstep(-7.2, -2.0, view.z);
   vFade = mix(border * fog, 0.5, m) * settle * smoothstep(0.25, 0.7, -view.z);
   vHeight = mix(h, 0.3 * sin(lon * 2.0 + uTime * 0.4), m);
   vView = view;
@@ -110,6 +110,8 @@ uniform float uLight;   // overall brightness
 uniform vec3 uA, uB, uC;
 uniform vec4 uQuiet;    // text block to keep calm: centre, half size (px)
 uniform float uQuietOn;
+uniform vec3 uPointer;  // x, y (px), strength
+uniform float uReach;   // radius of the pointer light (px)
 
 out vec4 color;
 
@@ -121,10 +123,10 @@ void main() {
     vec3 n = normalize(vNormal);
     vec3 v = normalize(-vView);
     float rim = pow(1.0 - abs(dot(n, v)), 3.0);
-    float spec = pow(max(dot(reflect(-normalize(vec3(0.5, 0.8, 0.45)), n), v), 0.0), 22.0);
+    float spec = pow(max(dot(reflect(-normalize(vec3(0.5, 0.8, 0.45)), n), v), 0.0), 14.0);
     glow = 0.05 + 0.3 * rim;
     tint = mix(tint, uC, spec * 0.8);
-    glow += spec * 0.6;
+    glow += spec * 0.16;
   } else if (uMode == 1) {
     glow = 0.27 + 0.6 * vSpark + 0.35 * smoothstep(0.1, 0.5, vHeight);
     tint = mix(tint, uC, 0.5 * clamp(vSpark, 0.0, 1.0));
@@ -137,5 +139,9 @@ void main() {
   vec2 q = (gl_FragCoord.xy - uQuiet.xy) / max(uQuiet.zw, vec2(1.0));
   float quiet = mix(1.0, mix(0.16, 1.0, smoothstep(0.55, 1.75, length(q))), uQuietOn);
 
-  color = vec4(tint * glow * vFade * uLight * quiet, 1.0);
+  // The net lights up around the pointer, wherever on the page it is.
+  float near = 1.0 - smoothstep(0.0, uReach, distance(gl_FragCoord.xy, uPointer.xy));
+  float level = max(uLight * quiet, near * near * uPointer.z) + near * near * uPointer.z * 0.35;
+
+  color = vec4(tint * glow * vFade * level, 1.0);
 }`;

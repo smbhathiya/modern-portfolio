@@ -6,8 +6,8 @@ import { buildLattice } from "./lattice";
 import { CAMERA, FRAGMENT, LIFT, RIPPLES, TILT, VERTEX, YAW } from "./shaders";
 
 const UNIFORMS = [
-  "uTime", "uAspect", "uAssemble", "uMorph", "uSwell", "uPixel", "uScroll", "uRing", "uRipple",
-  "uMode", "uLight", "uA", "uB", "uC", "uQuiet", "uQuietOn",
+  "uTime", "uAspect", "uAssemble", "uMorph", "uPixel", "uRing", "uRipple",
+  "uMode", "uLight", "uA", "uB", "uC", "uQuiet", "uQuietOn", "uPointer", "uReach",
 ] as const;
 type Uniforms = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
 
@@ -38,11 +38,12 @@ function compile(gl: WebGL2RenderingContext) {
 }
 
 /**
- * Fixed full-screen graphene mesh behind the page. It reads two hooks from the DOM:
- *   [data-mesh-ring]  - the mesh flows into a ring around this element
- *   [data-mesh-quiet] - the mesh dims behind this block so its text stays readable
+ * Graphene mesh.
+ *   "sheet" - fixed behind the whole page. Scrolling never moves it, only dims it,
+ *             and it stays dark behind [data-mesh-quiet] so that text is readable.
+ *   "ring"  - fills its positioned parent and scrolls with it like an image.
  */
-export default function NanoMesh() {
+export default function NanoMesh({ shape = "sheet" }: { shape?: "sheet" | "ring" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // Bumped when the browser restores a lost GPU context, to rebuild everything.
   const [generation, setGeneration] = useState(0);
@@ -65,8 +66,9 @@ export default function NanoMesh() {
     const program = compile(gl);
     if (!program) return removeContextListeners;
 
+    const ring = shape === "ring";
     const small = window.innerWidth < 768;
-    const lattice = buildLattice(small ? 0.06 : 0.044);
+    const lattice = buildLattice(ring ? 0.085 : small ? 0.066 : 0.05);
     const vao = gl.createVertexArray();
     const vertexBuffer = gl.createBuffer();
     const edgeBuffer = gl.createBuffer();
@@ -97,12 +99,12 @@ export default function NanoMesh() {
       gl.uniform3f(u.uB, ...rgb("--hud-2-rgb"));
       gl.uniform3f(u.uC, ...rgb("--hud-light-rgb"));
       const [r, g, b] = rgb("--ink-rgb");
-      gl.clearColor(r, g, b, 1);
+      // The ring is screen-blended over the page, so black reads as clear.
+      gl.clearColor(ring ? 0 : r, ring ? 0 : g, ring ? 0 : b, 1);
     };
     readColors();
 
-    const ringEl = document.querySelector("[data-mesh-ring]");
-    const quietEl = document.querySelector("[data-mesh-quiet]");
+    const quietEl = ring ? null : document.querySelector("[data-mesh-quiet]");
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let width = 0;
@@ -113,8 +115,8 @@ export default function NanoMesh() {
     let last = 0;
     let time = STILL_TIME;
     let assemble = 0;
-    let morph = 0;
-    let light = 1;
+    let onScreen = true;
+    const pointer = { x: 0, y: 0, target: 0, strength: 0 };
     let still = reducedQuery.matches || isMotionPaused();
     let slowFrames = 0;
 
@@ -155,30 +157,8 @@ export default function NanoMesh() {
     };
 
     const draw = (dt: number) => {
-      const viewport = window.innerHeight;
-      const scroll = window.scrollY;
-      const ease = still ? 1 : 1 - Math.exp(-dt * 5);
-
-      /* Where is the page? Decides shape and brightness. */
-      const leaving = clamp01(scroll / (viewport * 0.8));
-      let ringTarget = 0;
-      if (ringEl) {
-        const r = ringEl.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
-        const off = Math.abs(cy / viewport - 0.5);
-        if (!still) ringTarget = clamp01((0.85 - off) / 0.35);
-        gl.uniform4f(
-          u.uRing,
-          ((cx / width) * 2 - 1) * (width / height),
-          1 - (cy / height) * 2,
-          (Math.min(r.width, r.height) / height) * 1.02,
-          0,
-        );
-      }
-      morph += (ringTarget - morph) * ease;
-      const lightTarget = Math.max(1 - 0.8 * leaving, 0.85 * ringTarget);
-      light += (lightTarget - light) * ease;
+      const leaving = ring ? 0 : clamp01(window.scrollY / (window.innerHeight * 0.8));
+      pointer.strength += ((still ? 0 : pointer.target) - pointer.strength) * (1 - Math.exp(-dt * 6));
 
       if (quietEl) {
         const r = quietEl.getBoundingClientRect();
@@ -195,11 +175,12 @@ export default function NanoMesh() {
       gl.uniform1f(u.uTime, time);
       gl.uniform1f(u.uAspect, width / height);
       gl.uniform1f(u.uAssemble, still ? 1 : assemble);
-      gl.uniform1f(u.uMorph, morph);
-      gl.uniform1f(u.uSwell, 1.15 - 0.45 * leaving);
-      gl.uniform1f(u.uPixel, dpr * (small ? 1.5 : 1.35));
-      gl.uniform1f(u.uScroll, still ? 0 : scroll * 0.0006);
-      gl.uniform1f(u.uLight, light);
+      gl.uniform1f(u.uMorph, ring ? 1 : 0);
+      gl.uniform4f(u.uRing, 0, 0, 0.62 * Math.min(1, width / height), 0);
+      gl.uniform1f(u.uPixel, dpr * (small || ring ? 1.5 : 1.35));
+      gl.uniform1f(u.uLight, ring ? 0.8 : 1 - 0.8 * leaving);
+      gl.uniform3f(u.uPointer, pointer.x * dpr, (height - pointer.y) * dpr, pointer.strength);
+      gl.uniform1f(u.uReach, (small ? 150 : 230) * dpr);
       gl.uniform4fv(u.uRipple, ripples);
 
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -238,6 +219,7 @@ export default function NanoMesh() {
 
     const start = () => {
       cancelAnimationFrame(raf);
+      if (!onScreen) return;
       last = 0;
       still = reducedQuery.matches || isMotionPaused();
       if (document.hidden) return;
@@ -247,6 +229,12 @@ export default function NanoMesh() {
 
     const onMove = (e: PointerEvent) => {
       if (still) return;
+      const box = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - box.left;
+      pointer.y = e.clientY - box.top;
+      // A finger has no hover, so its light only lasts while it is down.
+      pointer.target = 1;
+      if (ring) return;
       const now = performance.now();
       const moved = Math.hypot(e.clientX - lastDrop.x, e.clientY - lastDrop.y);
       if (moved < 34 || now - lastDrop.at < 70) return;
@@ -254,11 +242,25 @@ export default function NanoMesh() {
       drop(e.clientX, e.clientY, Math.min(0.075, 0.03 + moved * 0.0004));
     };
     const onDown = (e: PointerEvent) => {
-      if (!still) drop(e.clientX, e.clientY, 0.2);
+      if (still) return;
+      onMove(e);
+      if (!ring) drop(e.clientX, e.clientY, 0.2);
+    };
+    const onLeave = () => {
+      pointer.target = 0;
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") onLeave();
     };
     const onScroll = () => {
-      if (still) draw(0);
+      if (still && !ring) draw(0);
     };
+    // Only spend GPU time on a mesh that can be seen.
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === onScreen) return;
+      onScreen = entry.isIntersecting;
+      start();
+    });
 
     const sizeObserver = new ResizeObserver(() => {
       resize();
@@ -272,24 +274,32 @@ export default function NanoMesh() {
     resize();
     start();
     sizeObserver.observe(canvas);
+    visibility.observe(canvas);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-season"] });
     const offMotion = onMotionChange(start);
     reducedQuery.addEventListener("change", start);
     document.addEventListener("visibilitychange", start);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("pointercancel", onLeave, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
       removeContextListeners();
       sizeObserver.disconnect();
+      visibility.disconnect();
       themeObserver.disconnect();
       offMotion();
       reducedQuery.removeEventListener("change", start);
       document.removeEventListener("visibilitychange", start);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onLeave);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("scroll", onScroll);
       gl.deleteBuffer(vertexBuffer);
       gl.deleteBuffer(edgeBuffer);
@@ -297,9 +307,13 @@ export default function NanoMesh() {
       gl.deleteVertexArray(vao);
       gl.deleteProgram(program);
     };
-  }, [generation]);
+  }, [generation, shape]);
 
   return (
-    <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 h-lvh w-full" />
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className={`pointer-events-none -z-10 ${shape === "ring" ? "absolute inset-0 h-full w-full" : "fixed inset-0 h-lvh w-full"}`}
+    />
   );
 }

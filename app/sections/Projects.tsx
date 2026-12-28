@@ -10,15 +10,15 @@ const internal = projects.filter((p) => p.internal);
 function Links({ project: p }: { project: Project }) {
   if (!p.live && !p.repo) return null;
   return (
-    <p className="mt-3 flex flex-wrap gap-x-6">
+    <p className="mt-5 flex flex-wrap gap-3">
       {p.live && (
-        <a href={p.live} target="_blank" rel="noopener noreferrer" className="link inline-block py-2.5 font-semibold">
+        <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-sm liquid btn-tint">
           {p.liveLabel ?? "Visit site"}
           <span className="sr-only">: {p.title}</span>
         </a>
       )}
       {p.repo && (
-        <a href={p.repo} target="_blank" rel="noopener noreferrer" className="link inline-block py-2.5 font-semibold">
+        <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn btn-sm liquid">
           Source code
           <span className="sr-only">: {p.title}</span>
         </a>
@@ -30,8 +30,8 @@ function Links({ project: p }: { project: Project }) {
 function Features({ project: p }: { project: Project }) {
   if (!p.features?.length) return null;
   return (
-    <details className="mt-2">
-      <summary className="flex w-fit items-center gap-3 py-2.5 text-foreground/90 hover:text-white">
+    <details className="mt-4">
+      <summary className="flex w-fit items-center gap-2.5 py-2.5 font-semibold text-foreground/90 hover:text-white">
         <span className="toggle-mark scale-75" />
         Features
         <span className="sr-only"> of {p.title}</span>
@@ -54,7 +54,7 @@ function Shot({ project: p, sizes }: { project: Project; sizes: string }) {
         alt={`${p.title} screenshot`}
         fill
         sizes={sizes}
-        className="object-cover object-top"
+        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       />
     </div>
   );
@@ -69,7 +69,7 @@ export default function Projects() {
       <SectionHeading title="Projects" subtitle="Websites, desktop apps and internal systems I've designed and built." />
 
       {lead && (
-        <article className="grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.45fr_1fr]">
+        <article className="lit group grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.45fr_1fr]">
           <Shot project={lead} sizes="(min-width: 1216px) 690px, 100vw" />
           <div>
             <h3 className={`${h4} text-2xl sm:text-3xl`}>{lead.title}</h3>
@@ -87,7 +87,7 @@ export default function Projects() {
           const wide = i % 5 < 2;
           return (
             <li key={p.code} className={wide ? "lg:col-span-3" : "lg:col-span-2"}>
-              <article>
+              <article className="lit group">
                 <Shot project={p} sizes={`(min-width: 1024px) ${wide ? 50 : 33}vw, (min-width: 768px) 50vw, 100vw`} />
                 <h3 className={`${h4} mt-5 text-xl`}>{p.title}</h3>
                 {p.tagline && <p className="mt-1.5 text-hud">{p.tagline}</p>}
@@ -104,7 +104,7 @@ export default function Projects() {
       <p className="mt-3 max-w-2xl text-lg text-foreground/80">Open source, written in Rust, and fully offline.</p>
       <ul className="mt-8 grid items-start gap-6 lg:grid-cols-3">
         {apps.map((p) => (
-          <li key={p.code} className="glass overflow-hidden">
+          <li key={p.code} className="lit glass overflow-hidden">
             <article>
               <div className="h-44 bg-background/60">
                 <HexArt name={p.title} />
@@ -127,12 +127,12 @@ export default function Projects() {
       </p>
       <div className="mt-8 border-b border-hud-light/15">
         {internal.map((p) => (
-          <details key={p.code} className="border-t border-hud-light/15">
-            <summary className="flex items-center justify-between gap-6 py-5 text-lg font-semibold text-white hover:text-hud">
+          <details key={p.code} className="lit lit-flush border-t border-hud-light/15">
+            <summary className="flex items-center justify-between gap-6 px-2 py-5 text-lg font-semibold text-white hover:text-hud">
               {p.title}
               <span className="toggle-mark" />
             </summary>
-            <p className="max-w-3xl pb-6 leading-relaxed text-foreground/85">{p.description}</p>
+            <p className="max-w-3xl px-2 pb-6 leading-relaxed text-foreground/85">{p.description}</p>
           </details>
         ))}
       </div>

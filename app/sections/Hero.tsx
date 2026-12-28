@@ -16,10 +16,10 @@ export default function Hero() {
             {profile.tagline}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-fill">
+            <a href="#projects" className="btn liquid btn-tint">
               View projects
             </a>
-            <a href="#contact" className="btn btn-line">
+            <a href="#contact" className="btn liquid">
               Get in touch
             </a>
           </div>
