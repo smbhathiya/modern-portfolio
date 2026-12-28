@@ -64,10 +64,10 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav
         aria-label="Main"
-        className="mx-auto max-w-[76rem] liquid rounded-[1.75rem] [--tint:rgb(var(--ink-rgb)/0.58)]"
+        className={`liquid mx-auto max-w-[76rem] rounded-[1.75rem] ${open ? "[--tint:rgb(var(--ink-rgb)/0.92)]" : "[--tint:rgb(var(--ink-rgb)/0.58)]"}`}
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-1.5">
-          <a href="#top" className="py-2 font-heading text-[0.95rem] font-medium tracking-tight text-white">
+          <a href="#top" className="py-2.5 font-heading text-[0.95rem] font-medium tracking-tight text-white">
             {profile.name.split(" ")[0]}
           </a>
 

@@ -77,7 +77,7 @@ void main() {
   vNormal = normalize(mix(sheetN, ringN, m));
 
   // Assemble on load: cells settle outwards from the middle.
-  float settle = clamp(uAssemble * 2.2 - length(p) / W - rnd * 0.2, 0.0, 1.0);
+  float settle = clamp(uAssemble * 2.6 - length(p) / W - rnd * 0.2, 0.0, 1.0);
   settle = 1.0 - pow(1.0 - settle, 3.0);
   pos += (1.0 - settle) * vec3((rnd - 0.5) * 0.5, 0.9 * fract(rnd * 17.0) - 0.2, 0.9 * fract(rnd * 31.0));
 

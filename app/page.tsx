@@ -130,7 +130,7 @@ export default function Home() {
       <NanoMesh />
       <HoverLight />
       <Nav />
-      <main className="relative flex-1">
+      <main className="relative flex-1 overflow-x-clip">
         <Hero />
         <About />
         <Skills />

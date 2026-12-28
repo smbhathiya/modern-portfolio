@@ -244,6 +244,27 @@ body {
     transform: rotate(0deg);
   }
 
+  /* A swipeable row on phones, a grid from 768px (columns come from utilities) */
+  .swipe-row {
+    display: grid;
+  }
+  @media (max-width: 767px) {
+    .swipe-row {
+      display: flex;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
+    }
+    .swipe-row > * {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+    }
+  }
+
   .hex {
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   }

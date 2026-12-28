@@ -81,7 +81,7 @@ export default function Projects() {
         </article>
       )}
 
-      <ul className="mt-14 grid gap-x-8 gap-y-14 sm:mt-20 md:grid-cols-2 lg:grid-cols-6">
+      <ul className="swipe-row mt-14 gap-x-8 gap-y-14 sm:mt-20 md:grid-cols-2 lg:grid-cols-6">
         {others.map((p, i) => {
           // Desktop rows alternate two wide and three narrow, so five projects fill 2 + 3.
           const wide = i % 5 < 2;
@@ -102,7 +102,7 @@ export default function Projects() {
 
       <h3 className="mt-20 font-heading text-2xl font-medium tracking-tight text-white sm:mt-28">Desktop apps</h3>
       <p className="mt-3 max-w-2xl text-lg text-foreground/80">Open source, written in Rust, and fully offline.</p>
-      <ul className="mt-8 grid items-start gap-6 lg:grid-cols-3">
+      <ul className="swipe-row mt-8 items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
         {apps.map((p) => (
           <li key={p.code} className="lit glass overflow-hidden">
             <article>
