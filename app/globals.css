@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #02060d;
-  --foreground: #d6f6ff;
-  /* Accent colours are RGB triplets so seasonal themes can recolour the whole UI */
-  --hud-rgb: 34 211 238;
-  --hud-2-rgb: 56 189 248;
-  --hud-light-rgb: 103 232 249;
-  --hud-warm-rgb: 251 191 36;
+  /* Colours are RGB triplets so seasonal themes can recolour the UI and the mesh */
+  --ink-rgb: 6 11 31;
+  --hud-rgb: 86 220 255;
+  --hud-2-rgb: 134 104 255;
+  --hud-light-rgb: 214 240 255;
+  --hud-warm-rgb: 214 240 255;
+  --background: rgb(var(--ink-rgb));
+  --foreground: #dde6fa;
   --hud: rgb(var(--hud-rgb));
   --hud-2: rgb(var(--hud-2-rgb));
   --hud-light: rgb(var(--hud-light-rgb));
@@ -30,18 +31,20 @@ html[data-season="independence"] { --hud-rgb: 248 113 113; --hud-2-rgb: 251 191 
   --color-hud-2: var(--hud-2);
   --color-hud-light: var(--hud-light);
   --color-hud-warm: var(--hud-warm);
-  --font-sans: var(--font-display);
-  --font-heading: var(--font-orbitron);
-  --font-mono: var(--font-mono-hud);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
+  /* Also the fallback when WebGL is unavailable */
+  background:
+    radial-gradient(90vw 70vh at 85% 0%, rgb(var(--hud-2-rgb) / 0.22), transparent 70%) no-repeat,
+    var(--background);
   color: var(--foreground);
   overflow-x: hidden;
 }
@@ -51,341 +54,154 @@ body {
   color: #fff;
 }
 
-/* Background grid */
-.hud-grid {
-  background-image:
-    linear-gradient(rgb(var(--hud-rgb) / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--hud-rgb) / 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+@layer base {
+  :where(a, button, summary, input, textarea):focus-visible {
+    outline: 2px solid var(--hud);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
-/* CRT scanlines overlay */
-.scanlines::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.022) 0px,
-    rgba(255, 255, 255, 0.022) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
-
-@utility glow-text {
-  text-shadow:
-    0 0 8px rgb(var(--hud-rgb) / 0.7),
-    0 0 28px rgb(var(--hud-rgb) / 0.35);
-}
-
-.glow-box {
-  box-shadow:
-    0 0 0 1px rgb(var(--hud-rgb) / 0.25),
-    0 0 24px rgb(var(--hud-rgb) / 0.12),
-    inset 0 0 24px rgb(var(--hud-rgb) / 0.06);
-}
-
-/*
- * Cut-corner edges. clip-path also cuts away the border on the two
- * chamfered corners, so we redraw those diagonals as gradient lines in the
- * edge colour (--edge). The 0.75px offsets keep the line ~1px thick along
- * the 45° cut.
- */
-@property --edge {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: transparent;
-}
-@property --fill-a {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: transparent;
-}
-@property --fill-b {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: transparent;
-}
-
-.hud-panel,
-.hud-btn-outline {
-  --cut-tl: linear-gradient(to bottom right, transparent calc(50% - 1.25px), var(--edge) calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px));
-  --cut-br: var(--cut-tl);
-}
-
-/* Panel with cut corners and corner brackets */
-.hud-panel {
-  --cut: 16px;
-  --edge: rgb(var(--hud-rgb) / 0.22);
-  --fill-a: rgba(8, 30, 45, 0.82);
-  --fill-b: rgba(2, 10, 18, 0.72);
-  position: relative;
-  border: 1px solid var(--edge);
-  background:
-    var(--cut-tl) top left / var(--cut) var(--cut) no-repeat border-box,
-    var(--cut-br) bottom right / var(--cut) var(--cut) no-repeat border-box,
-    linear-gradient(160deg, var(--fill-a), var(--fill-b)) border-box;
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-  /* No backdrop-filter: blur on many large clipped panels over the particle
-     canvas caused unpainted regions and heavy repaints; a denser fill reads the same. */
-  transition:
-    --edge 0.3s,
-    --fill-a 0.3s,
-    --fill-b 0.3s;
-}
-.hud-panel:hover,
-.hud-panel:focus-within {
-  --edge: rgb(var(--hud-rgb) / 0.6);
-  --fill-a: rgba(10, 40, 60, 0.9);
-  --fill-b: rgba(2, 12, 22, 0.8);
-}
-.hud-panel::before,
-.hud-panel::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  color: var(--hud);
-  pointer-events: none;
-}
-.hud-panel::before {
-  top: 6px;
-  right: 6px;
-  border-top: 2px solid;
-  border-right: 2px solid;
-}
-.hud-panel::after {
-  bottom: 6px;
-  left: 6px;
-  border-bottom: 2px solid;
-  border-left: 2px solid;
-}
-
-/* Cut-corner button (filled: add bg-* classes; outlined: add .hud-btn-outline) */
 @layer components {
-  .hud-btn {
-    --cut: 10px;
+  .section {
+    position: relative;
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 5rem 1.25rem;
+  }
+
+  /* Glass with a liquid edge: opposite corners swell, the others stay tight */
+  .glass {
+    border: 1px solid rgb(var(--hud-light-rgb) / 0.13);
+    border-radius: 2.75rem 1rem 2.75rem 1rem;
+    background: linear-gradient(150deg, rgb(24 36 82 / 0.72), rgb(9 15 42 / 0.8));
+    box-shadow: inset 0 1px 0 rgb(var(--hud-light-rgb) / 0.14);
+  }
+
+  .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    min-height: 3.25rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 650;
+    white-space: nowrap;
   }
-  .hud-btn:focus-visible {
-    /* clip-path hides outer outlines, so draw the focus ring inside */
-    outline: 2px solid currentColor;
-    outline-offset: -5px;
+  .btn:focus-visible {
+    border-radius: 999px;
   }
-  .hud-btn-outline {
-    --edge: rgb(var(--hud-rgb) / 0.6);
-    --fill-a: transparent;
+  /* The fill flows from cyan to violet under the pointer */
+  .btn-fill {
+    color: rgb(var(--ink-rgb));
+    background: linear-gradient(100deg, var(--hud-light), var(--hud) 45%, var(--hud-2)) 0 0 / 220% 100%;
+    transition: background-position 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .btn-fill:hover {
+    background-position: 45% 0;
+  }
+  .btn-line {
+    border: 1px solid rgb(var(--hud-light-rgb) / 0.35);
+    background: rgb(var(--ink-rgb) / 0.55);
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .btn-line:hover {
+    border-color: var(--hud);
+    background: rgb(var(--hud-rgb) / 0.12);
+  }
+
+  .link {
     color: var(--hud);
-    border: 1px solid var(--edge);
-    background:
-      var(--cut-tl) top left / var(--cut) var(--cut) no-repeat border-box,
-      var(--cut-br) bottom right / var(--cut) var(--cut) no-repeat border-box,
-      linear-gradient(var(--fill-a), var(--fill-a)) border-box;
-    transition:
-      --edge 0.2s,
-      --fill-a 0.2s,
-      color 0.2s;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--hud-rgb) / 0.4);
+    text-underline-offset: 0.3em;
   }
-  .hud-btn-outline:hover,
-  .hud-btn-outline:focus-visible {
-    --edge: var(--hud);
-    --fill-a: rgb(var(--hud-rgb) / 0.12);
-    color: #fff;
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Plus that turns into a minus, for <details> */
+  .toggle-mark {
+    position: relative;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--hud);
+  }
+  .toggle-mark::before,
+  .toggle-mark::after {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s;
+  }
+  .toggle-mark::after {
+    transform: rotate(90deg);
+  }
+  details[open] > summary .toggle-mark::after {
+    transform: rotate(0deg);
+  }
+
+  .hex {
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   }
 }
 
-/* Keyboard focus ring for everything else */
-@layer base {
-  :where(a, button, [role="button"], summary):focus-visible {
-    outline: 2px solid var(--hud);
-    outline-offset: 3px;
+@media (min-width: 640px) {
+  .section {
+    padding: 7.5rem 2rem;
   }
 }
 
-/* Rotating rings */
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes spin-rev {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-.spin-slow {
-  animation: spin 24s linear infinite;
-}
-.spin-med {
-  animation: spin 12s linear infinite;
-}
-.spin-rev {
-  animation: spin-rev 18s linear infinite;
-}
-
-@keyframes pulse-core {
-  0%,
-  100% {
-    opacity: 0.85;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-.pulse-core {
-  animation: pulse-core 3s ease-in-out infinite;
-  transform-origin: center;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-.cursor-blink {
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes sweep {
-  0% {
-    transform: translateY(-10vh);
-  }
-  100% {
-    transform: translateY(110vh);
-  }
-}
-.sweep-line {
-  animation: sweep 7s linear infinite;
-}
-
-@keyframes flicker {
-  0%,
-  19%,
-  21%,
-  23%,
-  80%,
-  100% {
-    opacity: 1;
-  }
-  20%,
-  22%,
-  81% {
-    opacity: 0.4;
-  }
-}
-.flicker {
-  animation: flicker 4s infinite;
-}
-
-/* Glitch heading */
-.glitch {
+/* Skill cells: a hexagon edge (the button) around a darker hexagon (::before) */
+.cell {
   position: relative;
+  isolation: isolate;
+  aspect-ratio: 0.866;
+  display: grid;
+  place-items: center;
+  padding: 0 0.6rem;
+  text-align: center;
+  line-height: 1.15;
+  background: linear-gradient(160deg, rgb(var(--hud-rgb) / 0.75), rgb(var(--hud-2-rgb) / 0.6));
+  transition: opacity 0.25s;
 }
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
+.cell::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
+  inset: 1.5px;
+  z-index: -1;
+  clip-path: inherit;
+  background: rgb(13 21 54);
+  transition: background-color 0.25s;
 }
-.glitch::before {
-  color: #f0abfc;
-  animation: glitch-a 5s infinite steps(1);
+.cell[data-state="on"]::before,
+.cell:focus-visible::before {
+  background: transparent;
 }
-.glitch::after {
-  color: var(--hud-2);
-  animation: glitch-b 5s infinite steps(1);
+.cell[data-state="on"],
+.cell:focus-visible {
+  color: rgb(var(--ink-rgb));
+  background: var(--hud);
+  outline: none;
 }
-@keyframes glitch-a {
-  0%,
-  92%,
-  100% {
-    opacity: 0;
-    transform: none;
-  }
-  93% {
-    opacity: 0.7;
-    transform: translate(-3px, 1px);
-    clip-path: inset(10% 0 55% 0);
-  }
-  95% {
-    opacity: 0.7;
-    transform: translate(2px, -1px);
-    clip-path: inset(60% 0 10% 0);
-  }
+.cell[data-state="linked"]::before {
+  background: rgb(32 46 110);
 }
-@keyframes glitch-b {
-  0%,
-  93%,
-  100% {
-    opacity: 0;
-    transform: none;
-  }
-  94% {
-    opacity: 0.7;
-    transform: translate(3px, 0);
-    clip-path: inset(40% 0 30% 0);
-  }
-  96% {
-    opacity: 0.7;
-    transform: translate(-2px, 1px);
-    clip-path: inset(5% 0 75% 0);
-  }
+.cell[data-state="off"] {
+  opacity: 0.45;
 }
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Skill bar fill */
-.bar-fill {
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
-}
-.is-visible .bar-fill {
-  transform: scaleX(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-  .bar-fill {
-    transform: scaleX(1);
-  }
-}
-
 
 /* ── Seasonal backdrop: drifting dust + corner artwork (see SeasonBackdrop) ── */
 @keyframes season-dust-rise {
@@ -409,20 +225,19 @@ html[data-season="winter"] .season-dust { animation-name: season-dust-fall; }
   background-repeat: no-repeat;
   background-position: top right, top left, bottom left, bottom right;
   background-size: min(340px, 48vw) auto, min(300px, 44vw) auto, min(320px, 46vw) auto, min(280px, 42vw) auto;
-  opacity: 0.38;
+  opacity: 0.24;
   mix-blend-mode: screen;
 }
-/* Soft accent-coloured frame while a festival theme is active */
-html[data-season] .scanlines::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 59;
-  box-shadow: inset 0 0 120px rgb(var(--hud-rgb) / 0.1);
-}
-/* .hud-panel sets position: relative; the toast must stay fixed */
-.season-toast { position: fixed; }
+
 @media (prefers-reduced-motion: reduce) {
-  .season-dust { animation: none; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
+

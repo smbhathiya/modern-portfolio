@@ -66,7 +66,7 @@ export default function NanoMesh() {
     if (!program) return removeContextListeners;
 
     const small = window.innerWidth < 768;
-    const lattice = buildLattice(small ? 0.075 : 0.056);
+    const lattice = buildLattice(small ? 0.06 : 0.044);
     const vao = gl.createVertexArray();
     const vertexBuffer = gl.createBuffer();
     const edgeBuffer = gl.createBuffer();
@@ -218,7 +218,7 @@ export default function NanoMesh() {
       last = now;
       const dt = Math.min(raw, 0.05);
       time += dt;
-      assemble = Math.min(1, assemble + dt / ASSEMBLE_SECONDS);
+      assemble = Math.min(1, assemble + Math.min(raw, 0.2) / ASSEMBLE_SECONDS);
       for (let i = 0; i < RIPPLES; i++) {
         ripples[i * 4 + 2] += dt;
         if (ripples[i * 4 + 2] > 3.5) ripples[i * 4 + 3] = 0;

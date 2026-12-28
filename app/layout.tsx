@@ -1,23 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron, Rajdhani, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk, Unbounded } from "next/font/google";
 import "./globals.css";
 import { profile, seoDescription, seoKeywords, twitterHandle } from "./data";
 import { SeasonalProvider } from "./components/Seasonal";
 
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
-  subsets: ["latin"],
-  weight: ["500", "700", "900"],
-});
-
-const rajdhani = Rajdhani({
+const unbounded = Unbounded({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
-const mono = JetBrains_Mono({
-  variable: "--font-mono-hud",
+const hanken = Hanken_Grotesk({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
@@ -76,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#02060d",
+  themeColor: "#060b1f",
   colorScheme: "dark",
 };
 
@@ -84,9 +77,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${orbitron.variable} ${rajdhani.variable} ${mono.variable} h-full antialiased`}
+      className={`${unbounded.variable} ${hanken.variable} h-full antialiased`}
     >
-      <body className="scanlines min-h-full flex flex-col font-sans text-[17px]">
+      <body className="min-h-full flex flex-col font-sans text-[17px]">
         <SeasonalProvider>{children}</SeasonalProvider>
       </body>
     </html>

@@ -82,9 +82,9 @@ void main() {
   pos += (1.0 - settle) * vec3((rnd - 0.5) * 0.5, 0.9 * fract(rnd * 17.0) - 0.2, 0.9 * fract(rnd * 31.0));
 
   vec3 view = pos - vec3(0.0, 0.0, ${CAMERA.toFixed(3)});
-  float border = smoothstep(1.0, 0.72, abs(p.x) / W) * smoothstep(1.0, 0.7, abs(p.y) / H);
+  float border = (1.0 - smoothstep(0.72, 1.0, abs(p.x) / W)) * (1.0 - smoothstep(0.7, 1.0, abs(p.y) / H));
   float fog = smoothstep(-5.6, -1.9, view.z);
-  vFade = mix(border * fog, 0.5, m) * settle * smoothstep(-0.25, -0.7, view.z);
+  vFade = mix(border * fog, 0.5, m) * settle * smoothstep(0.25, 0.7, -view.z);
   vHeight = mix(h, 0.3 * sin(lon * 2.0 + uTime * 0.4), m);
   vView = view;
 
@@ -122,15 +122,15 @@ void main() {
     vec3 v = normalize(-vView);
     float rim = pow(1.0 - abs(dot(n, v)), 3.0);
     float spec = pow(max(dot(reflect(-normalize(vec3(0.5, 0.8, 0.45)), n), v), 0.0), 22.0);
-    glow = 0.035 + 0.2 * rim;
+    glow = 0.05 + 0.3 * rim;
     tint = mix(tint, uC, spec * 0.8);
-    glow += spec * 0.42;
+    glow += spec * 0.6;
   } else if (uMode == 1) {
     glow = 0.27 + 0.6 * vSpark + 0.35 * smoothstep(0.1, 0.5, vHeight);
     tint = mix(tint, uC, 0.5 * clamp(vSpark, 0.0, 1.0));
   } else {
     float d = length(gl_PointCoord - 0.5) * 2.0;
-    glow = smoothstep(1.0, 0.0, d) * (0.45 + 0.9 * vSpark);
+    glow = (1.0 - smoothstep(0.0, 1.0, d)) * (0.45 + 0.9 * vSpark);
     tint = mix(tint, uC, 0.65);
   }
 

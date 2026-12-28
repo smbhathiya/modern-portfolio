@@ -1,5 +1,4 @@
-import BootSequence from "./components/BootSequence";
-import ParticleField from "./components/ParticleField";
+import NanoMesh from "./components/mesh/NanoMesh";
 import About from "./sections/About";
 import Contact from "./sections/Contact";
 import Experience from "./sections/Experience";
@@ -126,8 +125,7 @@ export default function Home() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <BootSequence />
-      <ParticleField />
+      <NanoMesh />
       <Nav />
       <main className="relative flex-1">
         <Hero />
