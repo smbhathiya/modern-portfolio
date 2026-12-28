@@ -265,9 +265,11 @@ export default function NanoMesh({ shape = "sheet" }: { shape?: "sheet" | "ring"
       if (still && !ring) draw(0);
     };
     // Only spend GPU time on a mesh that can be seen.
-    const visibility = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting === onScreen) return;
-      onScreen = entry.isIntersecting;
+    const visibility = new IntersectionObserver((entries) => {
+      // Changes can arrive in batches; only the latest one counts.
+      const visible = entries[entries.length - 1].isIntersecting;
+      if (visible === onScreen) return;
+      onScreen = visible;
       start();
     });
 

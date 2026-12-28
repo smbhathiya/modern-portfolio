@@ -19,7 +19,7 @@ export default function Hero() {
           <p className="mt-3 max-w-[34rem] text-lg leading-relaxed text-foreground/85 sm:text-xl">
             {profile.tagline}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
             <a href="#projects" className="btn liquid btn-tint">
               View projects
               <Icon name="arrowDown" />
